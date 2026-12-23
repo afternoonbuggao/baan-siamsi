@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>บ้านเซียมซีฮีลใจ</title>
+<meta name="claude:search" content="A Thai and English scroll story through a dim, lamp-lit timber and stone cabin by a waterfall in a misty forest, in green, cream and amber. Doors open from room to room as you scroll. Calming mini-games ease anxious moments: take off shoes, breathe with a lamp, boil and pour tea, pop worry bubbles in a bath, 5-4-3-2-1 grounding. Then shake a fortune-stick (siamsi) cylinder until a stick falls, for one comforting card a day, and water a plant that blooms after three days. Soft ambient music. Also known as a daily oracle or relaxation page.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Maitree:wght@500;600;700&family=Anuphan:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#203a29;--forest:#2f5239;--deep:#1c3326;--moss:#6f9169;--sage:#a9c09c;--mist:#d3dfc4;--cream:#f8f2e0;--sand:#e6d9b6;--wood:#a8935f;--glow:#f0cf74}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#12180d;color:#fff4d6;font:500 clamp(18px,1.7vw,20px)/1.65 Anuphan,"Noto Sans Thai",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Maitree,"Noto Serif Thai",serif;font-weight:600;line-height:1.35;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6.4vw,56px)}h2{font-size:clamp(32px,5vw,48px)}
+p{margin:10px auto 0;max-width:32em;text-wrap:balance}
+button,.btn{font:700 18px Anuphan,"Noto Sans Thai",sans-serif;min-height:50px;padding:10px 26px;border:0;border-radius:99px;background:#f2b654;color:#23200e;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.room{position:relative;overflow:hidden;text-align:center;background:#12180d}
+.inner{position:relative;min-height:max(100svh,660px);overflow:hidden}
+.inner>svg,.stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.say{position:relative;padding:clamp(72px,10svh,96px) max(5vw,20px) 0;text-shadow:0 2px 12px #12180d}
+.say button,.say .btn,.play button{text-shadow:none}
+[role=button]:focus{outline:none}[role=button]:focus-visible{outline:3px solid #f2b654}
+.play{position:absolute;left:0;right:0;bottom:26px;padding:0 20px}
+.play p{display:table;margin:0 auto 12px;max-width:min(30em,100%);background:#12180de6;border-radius:18px;padding:9px 20px}
+.play p:empty{display:none}
+.hold{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+[role=button]{cursor:pointer}
+.flick{animation:flick 4s ease-in-out infinite}
+@keyframes flick{0%,100%{opacity:1}35%{opacity:.8}55%{opacity:.95}75%{opacity:.74}}
+#bar{position:fixed;z-index:60;top:max(10px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));display:flex;gap:8px}
+#bar button{min-height:44px;padding:6px 16px;font-size:16px;background:#12180de6;color:#fff4d6;border:2px solid #f2b654}
+/* เดินทะลุประตูจากห้องหนึ่งไปอีกห้อง */
+.leg{position:relative;pointer-events:none}
+.walk .leg>section{position:fixed;top:0;left:0;width:100%;height:100dvh;min-height:0;pointer-events:auto}
+.walk #home{height:100dvh;position:fixed;top:0;left:0}
+.walk #care{z-index:20;transition:opacity .4s}.walk .leg .stage{height:100%;min-height:0}
+.walk .inner{min-height:max(100dvh,660px)}
+/* ทุกอย่างที่ขยับตอนเดินใช้ transform กับ opacity เท่านั้น เครื่องจึงไม่ต้องวาดห้องใหม่ทุกเฟรม */
+.walk .leg>section,.walk .inner,.walk #front{will-change:transform}
+.walk .leg>section{transform-origin:0 0}
+.walk .say,.walk .play{will-change:opacity}
+.walk section:not(.rest) *{animation-play-state:paused}
+#down{position:fixed;z-index:58;bottom:24px;right:14px;width:52px;height:52px;min-height:0;padding:0;background:#12180de6;border:2px solid #f2b654;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+#down.on{opacity:1;visibility:visible}
+#down.mid{right:calc(50% - 32px);width:64px;height:64px;bottom:22px}
+#down svg{width:58%;animation:nudge 2.6s ease-in-out infinite}
+@keyframes nudge{0%,55%,100%{transform:translateY(-3px)}70%{transform:translateY(7px)}82%{transform:translateY(-3px)}91%{transform:translateY(5px)}}
+#homeBtn{margin-top:26px}
+.say .next{margin:14px auto 0;gap:10px;background:#12180de6;color:#ffd37c;border:2px solid #f2b654;padding:8px 22px;animation:rise2 .8s ease-out}
+.say .next[hidden]{display:none}
+.next svg{width:20px;height:20px;flex:none;animation:nudge 2.6s ease-in-out infinite}
+#cue:empty{min-height:0;margin:0}
+@media(max-width:600px){.say .next{font-size:16.5px;padding:8px 16px}}
+@keyframes rise2{from{opacity:0;transform:translateY(14px)}}
+@media(max-width:600px){#own{padding-right:56px}#garden .play{padding-right:78px}}
+#door{position:fixed;z-index:50;left:0;top:0;visibility:hidden;pointer-events:none;box-sizing:border-box;border:solid #5f4425;outline:4px solid #2c1f0f;transform-origin:0 0;will-change:transform,opacity}
+#door svg{will-change:transform}
+#door svg{position:absolute;top:0;height:100%;width:50%;overflow:visible}
+#dl{left:0;transform-origin:0 50%}#dr{right:0;transform-origin:100% 50%}
+#veil{position:fixed;z-index:55;inset:0;background:#12180d;opacity:0;pointer-events:none;transition:opacity .45s}
+#bar [hidden]{display:none}
+#bigSound{margin-top:22px;min-height:64px;padding:12px 40px;font-size:21px;box-shadow:0 0 50px #f2a94a88}
+#bigSound[aria-pressed=true]{background:#12180de6;color:#fff4d6;border:2px solid #f2b654}
+#bar button[aria-pressed=true]{background:#f2b654;color:#23200e}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="door" aria-hidden="true"><svg id="dl" viewBox="0 0 50 160" preserveAspectRatio="none"><rect width="50" height="160" fill="#7a5a32"/><rect x="1" y="1" width="48" height="158" fill="none" stroke="#4b3820" stroke-width="2"/><rect x="8" y="9" width="34" height="104" fill="#ffcf7d"/><path fill="#ffe7b4" d="M8 9h20L8 74Z"/><path stroke="#5f4425" stroke-width="3" d="M25 9V113M8 43H42M8 78H42"/><rect x="8" y="121" width="34" height="30" fill="#6b4d29" stroke="#4b3820" stroke-width="1.5"/><circle cx="45" cy="117" r="2.2" fill="#ffd062"/></svg><svg id="dr" viewBox="0 0 50 160" preserveAspectRatio="none"><rect width="50" height="160" fill="#7a5a32"/><rect x="1" y="1" width="48" height="158" fill="none" stroke="#4b3820" stroke-width="2"/><rect x="8" y="9" width="34" height="104" fill="#ffcf7d"/><path fill="#ffe7b4" d="M8 9h20L8 74Z"/><path stroke="#5f4425" stroke-width="3" d="M25 9V113M8 43H42M8 78H42"/><rect x="8" y="121" width="34" height="30" fill="#6b4d29" stroke="#4b3820" stroke-width="1.5"/><circle cx="5" cy="117" r="2.2" fill="#ffd062"/></svg></div><div id="veil"></div>
+<button id="down"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd37c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7"/></svg></button>
+<div id="bar"><button class="snd" id="sound" aria-pressed="false" hidden>เปิดเพลง</button><button id="lang" lang="en">English</button></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="g" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff9f38" stop-opacity=".3"/><stop offset=".2" stop-color="#6e3d0c" stop-opacity=".5"/><stop offset=".48" stop-color="#1d1c0c" stop-opacity=".8"/><stop offset="1" stop-color="#0f150b" stop-opacity=".94"/></radialGradient>
+  <radialGradient id="gl"><stop offset="0" stop-color="#ffc25a" stop-opacity=".7"/><stop offset=".4" stop-color="#ff9f38" stop-opacity=".26"/><stop offset="1" stop-color="#ff9f38" stop-opacity="0"/></radialGradient>
+  <pattern id="plank" width="26" height="400" patternUnits="userSpaceOnUse"><path stroke="#3d2c16" stroke-opacity=".5" stroke-width="2" d="M1 0V400"/><path stroke="#fff" stroke-opacity=".07" stroke-width="5" d="M9 0V400"/></pattern>
+  <pattern id="tile" width="28" height="28" patternUnits="userSpaceOnUse"><path fill="none" stroke="#3a3529" stroke-width="2" stroke-opacity=".7" d="M0 1H28M0 15H28M7 1V15M21 15V28"/></pattern>
+  <g id="shoeArt"><path fill="#8fae7c" d="M-88 688q22 12 38 0 14 20 40 24 12 4 10 18H-88Z"/><path stroke="#f8f2e0" stroke-width="3" d="M-46 698l-8 8M-36 706l-8 8"/><rect x="-90" y="726" width="92" height="9" rx="4" fill="#f8f2e0"/></g>
+<radialGradient id="gl2"><stop offset="0" stop-color="#fff0c0"/><stop offset=".3" stop-color="#ffd070" stop-opacity=".85"/><stop offset=".62" stop-color="#ffab45" stop-opacity=".45"/><stop offset="1" stop-color="#ff9f38" stop-opacity="0"/></radialGradient></defs></svg>
+
+<!-- หน้าบ้าน: เลื่อนลงแล้วเดินเข้าประตู -->
+<style>
+#home{height:240svh;position:relative}
+.stage{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;background:#1a2012;text-align:center}
+#front{transform-origin:50% 86.5%}
+@media(max-width:600px) and (orientation:portrait){.stage{background:#3a4133}.stage>#front{top:auto;bottom:0;height:70%;-webkit-mask-image:linear-gradient(#0000,#000 22%);mask-image:linear-gradient(#0000,#000 22%)}}
+#leaf{transform-origin:-40px 0}#leafR{transform-origin:40px 0}
+.fall{animation:fall 1.6s linear infinite}@keyframes fall{to{stroke-dashoffset:-46}}
+@media (prefers-reduced-motion:reduce){#home{height:auto}}
+</style>
+<section id="home">
+  <div class="stage">
+    <svg id="front" viewBox="-800 0 1600 800" preserveAspectRatio="xMidYMax slice" role="img" aria-label="บ้านไม้ฐานหินหลังคามีมอส มีระเบียง น้ำตก และลำธาร กลางป่าหมอก">
+      <linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#b9c9b4"/><stop offset="1" stop-color="#e6e6cf"/></linearGradient><linearGradient id="mist" x2="0" y2="1"><stop offset="0" stop-color="#eef0dc" stop-opacity="0"/><stop offset=".5" stop-color="#eef0dc" stop-opacity=".75"/><stop offset="1" stop-color="#eef0dc" stop-opacity="0"/></linearGradient>
+      <rect x="-800" width="1600" height="800" fill="url(#sky)"/>
+      <path fill="#a9bfa0" d="M-800 420Q-520 150-260 330Q-60 200 160 300Q420 90 800 330V800H-800Z"/><rect x="-800" y="270" width="1600" height="150" fill="url(#mist)"/>
+      <path fill="#7f9f7a" d="M-800 470Q-560 330-330 430T120 400T480 340T800 430V800H-800Z"/><path fill="#6b8d66" d="M-800 800V470q32 -37 64 1q32 -33 64 4q32 -45 64 -4q32 -32 64 -6q32 -30 64 4q32 -47 64 1q32 -55 64 -7q32 -37 64 8q32 -47 64 3q32 -38 64 -3q32 -56 64 -5q32 -38 64 -2q32 -60 64 -8q32 -56 64 0q32 -55 64 0q32 -36 64 -3q32 -39 64 1q32 -50 64 3q32 -32 64 2q32 -51 64 4q32 -46 64 -1q32 -35 64 -1q32 -45 64 0q32 -32 64 1q32 -30 64 1V800Z"/><rect x="-800" y="390" width="1600" height="150" fill="url(#mist)"/><path fill="#557a53" d="M-800 800V560q40 -54 80 8q40 -47 80 5q40 -62 80 1q40 -62 80 6q40 -45 80 -1q40 -54 80 0q40 -37 80 -6q40 -37 80 6q40 -52 80 8q40 -69 80 7q40 -56 80 -4q40 -47 80 -6q40 -61 80 -2q40 -63 80 0q40 -46 80 3q40 -62 80 2q40 -70 80 -2q40 -55 80 -5q40 -38 80 -1q40 -52 80 -1V800Z"/>
+      <path fill="#5d4c30" d="M-670.4 740L-665.2 410h10.4L-648.3 740Z"/><ellipse cx="-722" cy="410" rx="81" ry="52" fill="#47693f"/><ellipse cx="-603" cy="392" rx="86" ry="55" fill="#47693f"/><ellipse cx="-660" cy="342" rx="96" ry="65" fill="#5f8658"/><ellipse cx="-704" cy="290" rx="65" ry="44" fill="#5f8658"/><ellipse cx="-616" cy="280" rx="57" ry="42" fill="#47693f"/><path fill="#5d4c30" d="M-508 650L-504 380h8L-491 650Z"/><ellipse cx="-548" cy="380" rx="62" ry="40" fill="#527549"/><ellipse cx="-456" cy="366" rx="66" ry="42" fill="#527549"/><ellipse cx="-500" cy="328" rx="74" ry="50" fill="#6d9163"/><ellipse cx="-534" cy="288" rx="50" ry="34" fill="#6d9163"/><ellipse cx="-466" cy="280" rx="44" ry="32" fill="#527549"/><path fill="#5d4c30" d="M549.2 720L554.6 380h10.8L572.15 720Z"/><ellipse cx="495" cy="380" rx="84" ry="54" fill="#47693f"/><ellipse cx="619" cy="361" rx="89" ry="57" fill="#47693f"/><ellipse cx="560" cy="310" rx="100" ry="68" fill="#5f8658"/><ellipse cx="514" cy="256" rx="68" ry="46" fill="#5f8658"/><ellipse cx="606" cy="245" rx="59" ry="43" fill="#47693f"/><path fill="#5d4c30" d="M711.2 740L715.6 490h8.8L729.9 740Z"/><ellipse cx="667" cy="490" rx="68" ry="44" fill="#527549"/><ellipse cx="768" cy="475" rx="73" ry="46" fill="#527549"/><ellipse cx="720" cy="433" rx="81" ry="55" fill="#6d9163"/><ellipse cx="683" cy="389" rx="55" ry="37" fill="#6d9163"/><ellipse cx="757" cy="380" rx="48" ry="35" fill="#527549"/><path fill="#5d4c30" d="M-336.4 610L-333.2 420h6.4L-322.8 610Z"/><ellipse cx="-368" cy="420" rx="50" ry="32" fill="#5b7e52"/><ellipse cx="-295" cy="409" rx="53" ry="34" fill="#5b7e52"/><ellipse cx="-330" cy="378" rx="59" ry="40" fill="#769a6b"/><ellipse cx="-357" cy="346" rx="40" ry="27" fill="#769a6b"/><ellipse cx="-303" cy="340" rx="35" ry="26" fill="#5b7e52"/>
+      <path fill="#628a55" d="M-800 640Q-560 560-380 640Q-300 700-200 716H800V800H-800Z"/>
+      <path fill="#8a8a4a" d="M385.55 726L389.75 631.5h10.5L404.45 726Z"/><g transform="translate(395 637.8) rotate(-78) scale(1.05)"><path fill="#7fa05a" d="M0 0Q-26 -53 0 -96Q26 -53 0 0Z"/><path fill="#648848" d="M0 0Q26 -53 0 -96Z"/></g><g transform="translate(395 637.8) rotate(-46) scale(1.05)"><path fill="#7fa05a" d="M0 0Q-26 -66 0 -120Q26 -66 0 0Z"/><path fill="#648848" d="M0 0Q26 -66 0 -120Z"/></g><g transform="translate(395 637.8) rotate(-14) scale(1.05)"><path fill="#7fa05a" d="M0 0Q-26 -72 0 -130Q26 -72 0 0Z"/><path fill="#648848" d="M0 0Q26 -72 0 -130Z"/></g><g transform="translate(395 637.8) rotate(20) scale(1.05)"><path fill="#7fa05a" d="M0 0Q-26 -70 0 -128Q26 -70 0 0Z"/><path fill="#648848" d="M0 0Q26 -70 0 -128Z"/></g><g transform="translate(395 637.8) rotate(50) scale(1.05)"><path fill="#7fa05a" d="M0 0Q-26 -62 0 -112Q26 -62 0 0Z"/><path fill="#648848" d="M0 0Q26 -62 0 -112Z"/></g><g transform="translate(395 637.8) rotate(80) scale(1.05)"><path fill="#7fa05a" d="M0 0Q-26 -51 0 -92Q26 -51 0 0Z"/><path fill="#648848" d="M0 0Q26 -51 0 -92Z"/></g><path fill="#8a8a4a" d="M455.25 744L458.25 676.5h7.5L468.75 744Z"/><g transform="translate(462 681.0) rotate(-78) scale(0.75)"><path fill="#7fa05a" d="M0 0Q-26 -53 0 -96Q26 -53 0 0Z"/><path fill="#648848" d="M0 0Q26 -53 0 -96Z"/></g><g transform="translate(462 681.0) rotate(-46) scale(0.75)"><path fill="#7fa05a" d="M0 0Q-26 -66 0 -120Q26 -66 0 0Z"/><path fill="#648848" d="M0 0Q26 -66 0 -120Z"/></g><g transform="translate(462 681.0) rotate(-14) scale(0.75)"><path fill="#7fa05a" d="M0 0Q-26 -72 0 -130Q26 -72 0 0Z"/><path fill="#648848" d="M0 0Q26 -72 0 -130Z"/></g><g transform="translate(462 681.0) rotate(20) scale(0.75)"><path fill="#7fa05a" d="M0 0Q-26 -70 0 -128Q26 -70 0 0Z"/><path fill="#648848" d="M0 0Q26 -70 0 -128Z"/></g><g transform="translate(462 681.0) rotate(50) scale(0.75)"><path fill="#7fa05a" d="M0 0Q-26 -62 0 -112Q26 -62 0 0Z"/><path fill="#648848" d="M0 0Q26 -62 0 -112Z"/></g><g transform="translate(462 681.0) rotate(80) scale(0.75)"><path fill="#7fa05a" d="M0 0Q-26 -51 0 -92Q26 -51 0 0Z"/><path fill="#648848" d="M0 0Q26 -51 0 -92Z"/></g><path fill="#8a8a4a" d="M-302.3 716L-299.5 653.0h7.0L-289.7 716Z"/><g transform="translate(-296 657.2) rotate(-78) scale(0.7)"><path fill="#7fa05a" d="M0 0Q-26 -53 0 -96Q26 -53 0 0Z"/><path fill="#648848" d="M0 0Q26 -53 0 -96Z"/></g><g transform="translate(-296 657.2) rotate(-46) scale(0.7)"><path fill="#7fa05a" d="M0 0Q-26 -66 0 -120Q26 -66 0 0Z"/><path fill="#648848" d="M0 0Q26 -66 0 -120Z"/></g><g transform="translate(-296 657.2) rotate(-14) scale(0.7)"><path fill="#7fa05a" d="M0 0Q-26 -72 0 -130Q26 -72 0 0Z"/><path fill="#648848" d="M0 0Q26 -72 0 -130Z"/></g><g transform="translate(-296 657.2) rotate(20) scale(0.7)"><path fill="#7fa05a" d="M0 0Q-26 -70 0 -128Q26 -70 0 0Z"/><path fill="#648848" d="M0 0Q26 -70 0 -128Z"/></g><g transform="translate(-296 657.2) rotate(50) scale(0.7)"><path fill="#7fa05a" d="M0 0Q-26 -62 0 -112Q26 -62 0 0Z"/><path fill="#648848" d="M0 0Q26 -62 0 -112Z"/></g><g transform="translate(-296 657.2) rotate(80) scale(0.7)"><path fill="#7fa05a" d="M0 0Q-26 -51 0 -92Q26 -51 0 0Z"/><path fill="#648848" d="M0 0Q26 -51 0 -92Z"/></g>
+      <path fill="#7fa3a0" d="M-470 606h46l14 100q70 50 180 62l-60 32H-800v-20q210-20 340-80Z"/><path fill="#a9c4bb" d="M-470 606h46l10 92h-60Z"/><g class="fall" fill="none" stroke="#f3f6e6" stroke-width="5" stroke-linecap="round" stroke-dasharray="34 12"><path d="M-460 606V700M-448 606V702M-436 606V700"/></g><ellipse cx="-444" cy="704" rx="46" ry="9" fill="#f3f6e6" opacity=".8"/>
+      <g fill="#8e8a74"><ellipse cx="-506" cy="640" rx="38" ry="28"/><ellipse cx="-520" cy="694" rx="50" ry="30"/><ellipse cx="-392" cy="640" rx="34" ry="26"/><ellipse cx="-374" cy="690" rx="44" ry="28"/><ellipse cx="-500" cy="604" rx="30" ry="18"/><ellipse cx="-398" cy="604" rx="28" ry="18"/></g><path fill="#6e8f55" d="M-538 624q30-22 60 2-28 10-60-2ZM-410 674q36-18 66 6-34 10-66-6Z"/>
+      <path fill="#6f9159" d="M-250 716H800V800H-60Q-140 770-250 752Z"/>
+      <rect x="-250" y="556" width="530" height="168" fill="#80603a"/><rect x="-250" y="556" width="530" height="168" fill="url(#plank)"/><rect x="-250" y="556" width="530" height="26" fill="#4b3820" opacity=".55"/>
+      <rect x="-250" y="674" width="192" height="50" fill="#4a4534"/><rect x="-249" y="675" width="19" height="15" rx="6" fill="#aa9d7e"/><rect x="-228" y="675" width="21" height="15" rx="6" fill="#aa9d7e"/><rect x="-205" y="675" width="30" height="15" rx="6" fill="#9a8f74"/><rect x="-173" y="675" width="17" height="15" rx="6" fill="#aa9d7e"/><rect x="-154" y="675" width="18" height="15" rx="6" fill="#aa9d7e"/><rect x="-134" y="675" width="26" height="15" rx="6" fill="#9a8f74"/><rect x="-106" y="675" width="26" height="15" rx="6" fill="#aa9d7e"/><rect x="-78" y="675" width="19" height="15" rx="6" fill="#867c63"/><rect x="-249" y="692" width="29" height="15" rx="6" fill="#91876a"/><rect x="-218" y="692" width="18" height="15" rx="6" fill="#aa9d7e"/><rect x="-198" y="692" width="22" height="15" rx="6" fill="#786f58"/><rect x="-174" y="692" width="25" height="15" rx="6" fill="#867c63"/><rect x="-147" y="692" width="24" height="15" rx="6" fill="#786f58"/><rect x="-121" y="692" width="21" height="15" rx="6" fill="#aa9d7e"/><rect x="-98" y="692" width="16" height="15" rx="6" fill="#aa9d7e"/><rect x="-80" y="692" width="21" height="15" rx="6" fill="#786f58"/><rect x="-249" y="709" width="21" height="15" rx="6" fill="#aa9d7e"/><rect x="-226" y="709" width="27" height="15" rx="6" fill="#aa9d7e"/><rect x="-197" y="709" width="19" height="15" rx="6" fill="#786f58"/><rect x="-176" y="709" width="22" height="15" rx="6" fill="#786f58"/><rect x="-152" y="709" width="22" height="15" rx="6" fill="#9a8f74"/><rect x="-128" y="709" width="17" height="15" rx="6" fill="#9a8f74"/><rect x="-109" y="709" width="17" height="15" rx="6" fill="#867c63"/><rect x="-90" y="709" width="20" height="15" rx="6" fill="#91876a"/><rect x="-68" y="709" width="9" height="15" rx="6" fill="#91876a"/><rect x="58" y="674" width="222" height="50" fill="#4a4534"/><rect x="59" y="675" width="31" height="15" rx="6" fill="#91876a"/><rect x="92" y="675" width="23" height="15" rx="6" fill="#aa9d7e"/><rect x="117" y="675" width="17" height="15" rx="6" fill="#9a8f74"/><rect x="136" y="675" width="32" height="15" rx="6" fill="#aa9d7e"/><rect x="170" y="675" width="29" height="15" rx="6" fill="#867c63"/><rect x="201" y="675" width="31" height="15" rx="6" fill="#867c63"/><rect x="234" y="675" width="23" height="15" rx="6" fill="#786f58"/><rect x="259" y="675" width="20" height="15" rx="6" fill="#786f58"/><rect x="59" y="692" width="17" height="15" rx="6" fill="#867c63"/><rect x="78" y="692" width="29" height="15" rx="6" fill="#786f58"/><rect x="109" y="692" width="23" height="15" rx="6" fill="#786f58"/><rect x="134" y="692" width="22" height="15" rx="6" fill="#786f58"/><rect x="158" y="692" width="22" height="15" rx="6" fill="#9a8f74"/><rect x="182" y="692" width="17" height="15" rx="6" fill="#aa9d7e"/><rect x="201" y="692" width="24" height="15" rx="6" fill="#867c63"/><rect x="227" y="692" width="32" height="15" rx="6" fill="#867c63"/><rect x="261" y="692" width="18" height="15" rx="6" fill="#786f58"/><rect x="59" y="709" width="24" height="15" rx="6" fill="#867c63"/><rect x="85" y="709" width="26" height="15" rx="6" fill="#9a8f74"/><rect x="113" y="709" width="26" height="15" rx="6" fill="#91876a"/><rect x="141" y="709" width="19" height="15" rx="6" fill="#91876a"/><rect x="162" y="709" width="28" height="15" rx="6" fill="#9a8f74"/><rect x="192" y="709" width="31" height="15" rx="6" fill="#786f58"/><rect x="225" y="709" width="18" height="15" rx="6" fill="#786f58"/><rect x="245" y="709" width="22" height="15" rx="6" fill="#91876a"/><rect x="269" y="709" width="10" height="15" rx="6" fill="#aa9d7e"/><path fill="#a98a58" d="M-250 668h192v8h-192ZM58 668h222v8H58Z"/>
+      <rect x="-48" y="596" width="96" height="128" fill="#4b3820"/><rect id="hole" x="-40" y="604" width="80" height="120" fill="#ffce7a"/><path fill="#c98a3c" d="M-36 606h24v4h-24ZM-36 626h24v3h-24ZM-36 646h24v3h-24Z"/><path fill="#7d5a2a" d="M-33 614h4v12h-4ZM-27 612h5v14h-5ZM-19 616h4v10h-4ZM-33 634h5v12h-5ZM-24 636h4v10h-4Z"/>
+      <g id="leaf"><path fill="#4b3820" fill-rule="evenodd" d="M-40 604h40v120h-40ZM-34 610v108h28v-108Z"/><rect x="-34" y="610" width="28" height="108" fill="#ffd98a" opacity=".45"/><path stroke="#4b3820" stroke-width="3" d="M-20 610v108M-34 637h28M-34 664h28M-34 691h28"/></g><g id="leafR"><path fill="#4b3820" fill-rule="evenodd" d="M0 604h40v120h-40ZM6 610v108h28v-108Z"/><rect x="6" y="610" width="28" height="108" fill="#ffd98a" opacity=".45"/><path stroke="#4b3820" stroke-width="3" d="M20 610v108M6 637h28M6 664h28M6 691h28"/></g>
+      <path fill="#6d6654" d="M-206 430H236L334 570H-296Z"/><path fill="url(#tile)" d="M-206 430H236L334 570H-296Z"/><path fill="#7c9650" opacity=".85" d="M-286 556q30-26 70-14 26-24 64-6 30-20 62 4 40-22 74 0 40-16 60 4 46-20 78 2 40-20 74 4 40-16 118 6l6 10H-292ZM-150 470q40-22 80 0-30 16-80 0ZM60 462q50-24 96 2-46 16-96-2ZM-40 508q36-18 70 0-30 12-70 0Z"/><path fill="#4b3820" d="M-298 566H336v11H-298ZM-212 424H242v9H-212Z"/>
+      <g fill="#94744a"><rect x="-272" y="576" width="14" height="150"/><rect x="-82" y="576" width="12" height="150"/><rect x="70" y="576" width="12" height="150"/><rect x="292" y="576" width="14" height="150"/></g>
+      <rect x="-292" y="724" width="612" height="17" fill="#a68555"/><path stroke="#80603a" stroke-width="2" d="M-292 733H320M-240 724v9M-140 724v9M-40 724v9M60 724v9M160 724v9M250 724v9M-190 733v8M-90 733v8M10 733v8M110 733v8M210 733v8"/><path fill="#5a4527" d="M-292 741H320v8H-292Z"/>
+      <path fill="#a39a80" d="M-62 741H62v10H-62ZM-74 751H74v11H-74Z"/><path fill="#7d7560" d="M-62 749H62v3H-62ZM-74 760H74v3H-74Z"/>
+      <g fill="none" stroke="#b98e54" stroke-width="5" stroke-linecap="round"><path d="M-168 722q34 10 66-3M-156 718v-26h40v26M-156 692l-12-54M-146 692l-10-52M-136 690l-9-50M-170 638h28M-158 674h40v18"/></g>
+      <path fill="#e6d9b6" d="M94 712h50v12H94ZM98 688q20-10 40 4v20H98Z"/><path fill="#b98e54" d="M150 704h42v5h-42ZM154 709h4v15h-4ZM184 709h4v15h-4Z"/><path fill="#f8f2e0" d="M162 694h16q2 10-4 10h-8q-6 0-4-10Z"/>
+      <g fill="#a9a288"><ellipse cx="8" cy="775" rx="40" ry="7"/><ellipse cx="46" cy="790" rx="46" ry="8"/><ellipse cx="-20" cy="798" rx="30" ry="6"/></g>
+      <path fill="#5f8580" d="M-800 780Q-420 740-210 762T-60 800H-800Z"/><g fill="#8db06a"><ellipse cx="-170" cy="784" rx="19" ry="5"/><ellipse cx="-132" cy="793" rx="16" ry="4"/><ellipse cx="-250" cy="790" rx="24" ry="6"/><ellipse cx="-330" cy="780" rx="20" ry="5"/></g>
+      <path fill="#a68555" d="M-420 748q80-26 160 0v13q-80-26-160 0Z"/><path stroke="#6b5130" stroke-width="2" d="M-400 744v12M-380 739v12M-360 737v12M-340 735v12M-320 736v12M-300 739v12M-280 743v12"/>
+      <g fill="#8e8a74"><ellipse cx="-214" cy="764" rx="24" ry="13"/><ellipse cx="-90" cy="778" rx="22" ry="11"/><ellipse cx="-446" cy="764" rx="32" ry="17"/></g>
+      <g fill="#7ba05e"><path d="M-128 762Q-154 741 -174 753Q-142 755 -128 762Z"/><path d="M-128 762Q-151 724 -167 741Q-139 745 -128 762Z"/><path d="M-128 762Q-141 717 -145 737Q-129 742 -128 762Z"/><path d="M-128 762Q-132 713 -123 734Q-120 739 -128 762Z"/><path d="M-128 762Q-122 716 -100 736Q-110 741 -128 762Z"/><path d="M-128 762Q-118 734 -91 748Q-106 751 -128 762Z"/><path d="M-128 762Q-114 744 -82 755Q-102 757 -128 762Z"/><path d="M120 764Q93 742 71 754Q105 756 120 764Z"/><path d="M120 764Q97 726 81 743Q109 747 120 764Z"/><path d="M120 764Q105 713 100 735Q117 740 120 764Z"/><path d="M120 764Q116 722 124 741Q128 745 120 764Z"/><path d="M120 764Q125 722 145 741Q137 745 120 764Z"/><path d="M120 764Q131 734 159 749Q143 752 120 764Z"/><path d="M120 764Q132 747 161 758Q144 759 120 764Z"/><path d="M182 770Q150 745 123 758Q162 761 182 770Z"/><path d="M182 770Q160 733 144 750Q172 754 182 770Z"/><path d="M182 770Q167 719 162 741Q179 746 182 770Z"/><path d="M182 770Q178 724 186 744Q190 749 182 770Z"/><path d="M182 770Q188 725 209 745Q200 750 182 770Z"/><path d="M182 770Q199 732 236 750Q211 754 182 770Z"/><path d="M182 770Q204 748 247 761Q216 762 182 770Z"/><path d="M-560 790Q-606 756 -652 772Q-594 775 -560 790Z"/><path d="M-560 790Q-596 728 -629 753Q-584 760 -560 790Z"/><path d="M-560 790Q-579 719 -589 746Q-567 755 -560 790Z"/><path d="M-560 790Q-563 724 -554 750Q-551 758 -560 790Z"/><path d="M-560 790Q-547 724 -517 750Q-535 758 -560 790Z"/><path d="M-560 790Q-536 744 -491 764Q-524 769 -560 790Z"/><path d="M-560 790Q-535 767 -488 780Q-523 782 -560 790Z"/><path d="M300 775Q266 749 235 762Q278 765 300 775Z"/><path d="M300 775Q275 733 257 752Q287 756 300 775Z"/><path d="M300 775Q283 712 274 737Q295 744 300 775Z"/><path d="M300 775Q297 709 307 735Q309 743 300 775Z"/><path d="M300 775Q309 721 334 744Q321 750 300 775Z"/><path d="M300 775Q315 741 348 757Q327 760 300 775Z"/><path d="M300 775Q322 754 364 766Q334 768 300 775Z"/><path d="M520 790Q482 761 446 775Q494 778 520 790Z"/><path d="M520 790Q487 733 458 756Q499 763 520 790Z"/><path d="M520 790Q499 710 487 741Q511 750 520 790Z"/><path d="M520 790Q518 705 529 737Q530 747 520 790Z"/><path d="M520 790Q535 717 568 745Q547 754 520 790Z"/><path d="M520 790Q539 751 577 768Q551 773 520 790Z"/><path d="M520 790Q545 767 591 780Q557 782 520 790Z"/><path d="M-240 752Q-262 733 -278 745Q-250 746 -240 752Z"/><path d="M-240 752Q-259 721 -270 736Q-247 739 -240 752Z"/><path d="M-240 752Q-254 704 -259 724Q-242 730 -240 752Z"/><path d="M-240 752Q-244 707 -236 726Q-232 731 -240 752Z"/><path d="M-240 752Q-237 715 -218 732Q-225 736 -240 752Z"/><path d="M-240 752Q-232 726 -207 740Q-220 742 -240 752Z"/><path d="M-240 752Q-225 734 -191 745Q-213 746 -240 752Z"/></g><g fill="#efc6b0"><circle cx="150" cy="744" r="4"/><circle cx="168" cy="752" r="4"/><circle cx="330" cy="748" r="5"/><circle cx="360" cy="760" r="5"/></g>
+      <g style="pointer-events:none"><radialGradient id="g0" href="#g" cx="0" cy="650" r="700"/><rect x="-800" width="1600" height="800" fill="url(#g0)" opacity=".84"/>
+      <circle class="flick" cx="-150" cy="632" r="130" fill="url(#gl)"/><circle class="flick" cx="164" cy="632" r="130" fill="url(#gl)"/><rect x="-202" y="592" width="104" height="78" fill="#4b3820"/><rect x="-196" y="598" width="92" height="66" fill="#ffc862"/><path fill="#ffdf9a" d="M-196 598h46l-24 66H-196Z"/><path stroke="#4b3820" stroke-width="4" d="M-165 598v66M-135 598v66M-196 620h92M-196 642h92"/><rect x="106" y="592" width="104" height="78" fill="#4b3820"/><rect x="112" y="598" width="92" height="66" fill="#ffc862"/><path fill="#ffdf9a" d="M112 598h46l-24 66H112Z"/><path stroke="#4b3820" stroke-width="4" d="M143 598v66M173 598v66M112 620h92M112 642h92"/><circle class="flick" cx="-57" cy="622" r="80" fill="url(#gl)"/><path fill="#33270f" d="M-64 612h14l-2-6h-10ZM-63 632h12v4h-12Z"/><rect x="-62" y="612" width="10" height="20" fill="#ffe3a0"/><circle class="flick" cx="57" cy="622" r="80" fill="url(#gl)"/><path fill="#33270f" d="M50 612h14l-2-6h-10ZM51 632h12v4h-12Z"/><rect x="52" y="612" width="10" height="20" fill="#ffe3a0"/></g>
+    </svg>
+    <div class="say" id="hello">
+      <h1 data-t="h1">บ้านเซียมซีฮีลใจ</h1>
+      <p data-t="hi">กลับมาแล้วเหรอ เลื่อนลงช้า ๆ แล้วเดินเข้ามาข้างใน</p>
+      <button class="snd" id="bigSound" aria-pressed="false">เปิดเพลง</button>
+    </div>
+  </div>
+</section>
+
+<!-- โถงหน้าบ้าน -->
+<style>
+.shoe{transition:transform .9s cubic-bezier(.3,1.3,.5,1)}
+#shoe1{transform:translate(-30px,40px)}#shoe2{transform:translate(118px,30px)}
+#shoe1.off{transform:translate(-26px,-22px)}#shoe2.off{transform:translate(110px,-22px)}
+#slip2{opacity:0;transition:opacity 1s .4s}#slip2.on{opacity:1}
+</style>
+<section class="room" id="hall">
+  <div class="inner">
+  <svg viewBox="-800 0 1600 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect x="-800" width="1600" height="800" fill="#f8f2e0"/><rect x="-800" y="530" width="1600" height="170" fill="#a07c4a"/><rect x="-800" y="530" width="1600" height="170" fill="url(#plank)"/><rect x="-800" y="522" width="1600" height="12" fill="#c49c62"/>
+    <rect x="-800" y="700" width="1600" height="100" fill="#c6b27c"/><path stroke="#a8935f" stroke-width="3" d="M-800 732H800M-800 768H800"/>
+    <ellipse cx="0" cy="748" rx="270" ry="34" fill="#6f9169"/><ellipse cx="0" cy="748" rx="236" ry="25" fill="none" stroke="#f8f2e0" stroke-width="4"/>
+    <g data-d="1"><rect x="-560" y="318" width="250" height="16" rx="8" fill="#a8935f"/>
+      <path fill="#577a55" d="M-505 336q35-22 70 0l26 210q-60 22-122 0Z"/><path fill="#46694a" d="M-452 330l17 6 26 210q-24 9-48 10Z"/><path stroke="#f8f2e0" stroke-width="3" d="M-470 344V552"/>
+      <path fill="#e6d9b6" d="M-372 334q34 6 20 60l14 84q-34 14-62 0l12-84q-10-50 16-60Z"/></g>
+    <path fill="#a8935f" d="M300 600V400a100 100 0 0 1 200 0V600Z"/><path fill="#d3dfc4" d="M314 586V402a86 86 0 0 1 172 0V586Z"/><path fill="#e9f0dc" d="M334 586L460 340q26 26 26 62L392 586Z"/>
+    <path fill="#e6d9b6" d="M588 610H690L674 720H604Z"/><path fill="none" stroke="#46694a" stroke-width="7" d="M640 612Q630 500 580 440M640 612Q650 480 700 420M640 612Q640 470 636 380"/><g fill="#6f9169"><ellipse cx="572" cy="430" rx="28" ry="52" transform="rotate(-38 572 430)"/><ellipse cx="708" cy="410" rx="28" ry="54" transform="rotate(38 708 410)"/><ellipse cx="636" cy="366" rx="28" ry="58"/></g>
+    <rect x="-168" y="566" width="336" height="24" rx="6" fill="#a8935f"/><path fill="#8b784a" d="M-150 590h18v130h-18ZM132 590h18v130h-18ZM-168 584H168v8H-168Z"/>
+    <rect x="-140" y="536" width="130" height="32" rx="14" fill="#a9c09c"/><rect x="-140" y="552" width="130" height="16" rx="8" fill="#86a57e"/>
+    
+  <g style="pointer-events:none"><radialGradient id="g1" href="#g" cx="72" cy="570" r="540"/><rect x="-800" width="1600" height="800" fill="url(#g1)" opacity="1"/></g><circle class="flick" cx="72" cy="528" r="170" fill="url(#gl)" style="pointer-events:none"/><circle class="flick" cx="0" cy="742" r="190" fill="url(#gl)" style="pointer-events:none" opacity=".7"/><path fill="none" stroke="#a8935f" stroke-width="5" d="M54 496q18-34 36 0"/><rect x="48" y="494" width="48" height="8" rx="3" fill="#a8935f"/><rect x="52" y="502" width="40" height="56" fill="#ffdc94"/><path stroke="#a8935f" stroke-width="4" d="M52 502v56M92 502v56"/><rect x="46" y="556" width="52" height="10" rx="3" fill="#a8935f"/><path style="pointer-events:none" fill="#ffc45c" d="M72 514q15 20 0 34-15-14 0-34Z"/><g class="shoe" id="shoe1" role="button" tabindex="0"><rect x="-104" y="668" width="120" height="82" fill="transparent"/><use href="#shoeArt"/></g><g class="shoe" id="shoe2" role="button" tabindex="0"><rect x="-104" y="668" width="120" height="82" fill="transparent"/><use href="#shoeArt"/></g>
+    <g id="slip2"><path fill="#f0b64f" d="M-52 742q0-22 24-22t24 22v14h-48ZM4 742q0-22 24-22t24 22v14H4Z"/><path fill="#f8f2e0" d="M-52 748h48v18q0 12-24 12t-24-12ZM4 748h48v18q0 12-24 12T4 766Z"/></g></svg>
+  <div class="say"><h2 data-t="hallH">ถอดรองเท้าไว้ตรงนี้</h2><p data-t="hallP"></p><p id="hallMsg" role="status"></p><button class="next" hidden><span data-t="next"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7"/></svg></button></div>
+</div>
+</section>
+
+<!-- ห้องนั่งเล่น -->
+<style>
+#lamp{transform-origin:0 437px;transform:scale(.62);transition:transform 4s ease-in-out}
+#cue{color:#ffe2a0;font:700 clamp(30px,5vw,44px) Maitree,"Noto Serif Thai",serif;min-height:1.5em}
+</style>
+<section class="room" id="living">
+  <div class="inner">
+  <svg viewBox="-800 0 1600 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect x="-800" width="1600" height="800" fill="#cfdcbf"/><rect x="-800" y="604" width="1600" height="96" fill="#4a4534"/><rect x="-799" y="605" width="38" height="30" rx="12" fill="#91876a"/><rect x="-759" y="605" width="33" height="30" rx="12" fill="#aa9d7e"/><rect x="-724" y="605" width="55" height="30" rx="12" fill="#9a8f74"/><rect x="-667" y="605" width="38" height="30" rx="12" fill="#91876a"/><rect x="-627" y="605" width="62" height="30" rx="12" fill="#786f58"/><rect x="-563" y="605" width="46" height="30" rx="12" fill="#aa9d7e"/><rect x="-515" y="605" width="57" height="30" rx="12" fill="#867c63"/><rect x="-456" y="605" width="64" height="30" rx="12" fill="#786f58"/><rect x="-390" y="605" width="39" height="30" rx="12" fill="#9a8f74"/><rect x="-349" y="605" width="40" height="30" rx="12" fill="#91876a"/><rect x="-307" y="605" width="56" height="30" rx="12" fill="#91876a"/><rect x="-249" y="605" width="60" height="30" rx="12" fill="#786f58"/><rect x="-187" y="605" width="61" height="30" rx="12" fill="#9a8f74"/><rect x="-124" y="605" width="45" height="30" rx="12" fill="#aa9d7e"/><rect x="-77" y="605" width="63" height="30" rx="12" fill="#786f58"/><rect x="-12" y="605" width="40" height="30" rx="12" fill="#91876a"/><rect x="30" y="605" width="43" height="30" rx="12" fill="#aa9d7e"/><rect x="75" y="605" width="43" height="30" rx="12" fill="#867c63"/><rect x="120" y="605" width="42" height="30" rx="12" fill="#aa9d7e"/><rect x="164" y="605" width="64" height="30" rx="12" fill="#aa9d7e"/><rect x="230" y="605" width="49" height="30" rx="12" fill="#91876a"/><rect x="281" y="605" width="33" height="30" rx="12" fill="#867c63"/><rect x="316" y="605" width="33" height="30" rx="12" fill="#aa9d7e"/><rect x="351" y="605" width="40" height="30" rx="12" fill="#91876a"/><rect x="393" y="605" width="40" height="30" rx="12" fill="#786f58"/><rect x="435" y="605" width="63" height="30" rx="12" fill="#91876a"/><rect x="500" y="605" width="37" height="30" rx="12" fill="#91876a"/><rect x="539" y="605" width="48" height="30" rx="12" fill="#786f58"/><rect x="589" y="605" width="51" height="30" rx="12" fill="#aa9d7e"/><rect x="642" y="605" width="47" height="30" rx="12" fill="#867c63"/><rect x="691" y="605" width="33" height="30" rx="12" fill="#9a8f74"/><rect x="726" y="605" width="53" height="30" rx="12" fill="#91876a"/><rect x="781" y="605" width="18" height="30" rx="12" fill="#91876a"/><rect x="-799" y="637" width="52" height="30" rx="12" fill="#91876a"/><rect x="-745" y="637" width="61" height="30" rx="12" fill="#91876a"/><rect x="-682" y="637" width="61" height="30" rx="12" fill="#786f58"/><rect x="-619" y="637" width="42" height="30" rx="12" fill="#aa9d7e"/><rect x="-575" y="637" width="56" height="30" rx="12" fill="#aa9d7e"/><rect x="-517" y="637" width="41" height="30" rx="12" fill="#786f58"/><rect x="-474" y="637" width="38" height="30" rx="12" fill="#91876a"/><rect x="-434" y="637" width="42" height="30" rx="12" fill="#91876a"/><rect x="-390" y="637" width="44" height="30" rx="12" fill="#aa9d7e"/><rect x="-344" y="637" width="56" height="30" rx="12" fill="#867c63"/><rect x="-286" y="637" width="55" height="30" rx="12" fill="#91876a"/><rect x="-229" y="637" width="38" height="30" rx="12" fill="#9a8f74"/><rect x="-189" y="637" width="58" height="30" rx="12" fill="#867c63"/><rect x="-129" y="637" width="54" height="30" rx="12" fill="#aa9d7e"/><rect x="-73" y="637" width="53" height="30" rx="12" fill="#867c63"/><rect x="-18" y="637" width="52" height="30" rx="12" fill="#9a8f74"/><rect x="36" y="637" width="34" height="30" rx="12" fill="#91876a"/><rect x="72" y="637" width="38" height="30" rx="12" fill="#aa9d7e"/><rect x="112" y="637" width="39" height="30" rx="12" fill="#867c63"/><rect x="153" y="637" width="44" height="30" rx="12" fill="#91876a"/><rect x="199" y="637" width="64" height="30" rx="12" fill="#91876a"/><rect x="265" y="637" width="37" height="30" rx="12" fill="#9a8f74"/><rect x="304" y="637" width="44" height="30" rx="12" fill="#786f58"/><rect x="350" y="637" width="47" height="30" rx="12" fill="#91876a"/><rect x="399" y="637" width="52" height="30" rx="12" fill="#786f58"/><rect x="453" y="637" width="48" height="30" rx="12" fill="#786f58"/><rect x="503" y="637" width="47" height="30" rx="12" fill="#aa9d7e"/><rect x="552" y="637" width="56" height="30" rx="12" fill="#867c63"/><rect x="610" y="637" width="53" height="30" rx="12" fill="#91876a"/><rect x="665" y="637" width="61" height="30" rx="12" fill="#786f58"/><rect x="728" y="637" width="71" height="30" rx="12" fill="#786f58"/><rect x="-799" y="669" width="53" height="30" rx="12" fill="#aa9d7e"/><rect x="-744" y="669" width="61" height="30" rx="12" fill="#786f58"/><rect x="-681" y="669" width="33" height="30" rx="12" fill="#aa9d7e"/><rect x="-646" y="669" width="44" height="30" rx="12" fill="#91876a"/><rect x="-600" y="669" width="62" height="30" rx="12" fill="#91876a"/><rect x="-536" y="669" width="56" height="30" rx="12" fill="#786f58"/><rect x="-478" y="669" width="57" height="30" rx="12" fill="#91876a"/><rect x="-419" y="669" width="34" height="30" rx="12" fill="#867c63"/><rect x="-383" y="669" width="65" height="30" rx="12" fill="#9a8f74"/><rect x="-316" y="669" width="62" height="30" rx="12" fill="#aa9d7e"/><rect x="-252" y="669" width="52" height="30" rx="12" fill="#9a8f74"/><rect x="-198" y="669" width="49" height="30" rx="12" fill="#786f58"/><rect x="-147" y="669" width="47" height="30" rx="12" fill="#786f58"/><rect x="-98" y="669" width="37" height="30" rx="12" fill="#867c63"/><rect x="-59" y="669" width="48" height="30" rx="12" fill="#9a8f74"/><rect x="-9" y="669" width="52" height="30" rx="12" fill="#867c63"/><rect x="45" y="669" width="36" height="30" rx="12" fill="#867c63"/><rect x="83" y="669" width="58" height="30" rx="12" fill="#91876a"/><rect x="143" y="669" width="49" height="30" rx="12" fill="#9a8f74"/><rect x="194" y="669" width="48" height="30" rx="12" fill="#867c63"/><rect x="244" y="669" width="39" height="30" rx="12" fill="#867c63"/><rect x="285" y="669" width="35" height="30" rx="12" fill="#aa9d7e"/><rect x="322" y="669" width="38" height="30" rx="12" fill="#9a8f74"/><rect x="362" y="669" width="50" height="30" rx="12" fill="#9a8f74"/><rect x="414" y="669" width="51" height="30" rx="12" fill="#91876a"/><rect x="467" y="669" width="44" height="30" rx="12" fill="#867c63"/><rect x="513" y="669" width="59" height="30" rx="12" fill="#867c63"/><rect x="574" y="669" width="38" height="30" rx="12" fill="#91876a"/><rect x="614" y="669" width="56" height="30" rx="12" fill="#9a8f74"/><rect x="672" y="669" width="42" height="30" rx="12" fill="#91876a"/><rect x="716" y="669" width="59" height="30" rx="12" fill="#867c63"/><rect x="777" y="669" width="22" height="30" rx="12" fill="#aa9d7e"/>
+    <rect x="-660" y="250" width="330" height="330" fill="#f8f2e0"/><rect x="-644" y="266" width="298" height="298" fill="#edf3df"/><circle cx="-420" cy="340" r="32" fill="#f0cf74"/><path fill="#a9c09c" d="M-644 480q90-80 170-20t128-20V564H-644Z"/><path fill="#6f9169" d="M-644 530q110-50 298 0v34H-644Z"/><path stroke="#f8f2e0" stroke-width="10" d="M-495 266V564M-644 415H-346"/>
+    <path fill="#f8f2e0" d="M-700 236H-610Q-600 440-690 600H-720ZM-290 236H-380Q-390 440-300 600H-270Z"/><rect x="-730" y="226" width="470" height="12" rx="6" fill="#a8935f"/>
+    <g data-d="1"><rect x="330" y="300" width="330" height="400" fill="#a8935f"/><g fill="#8b784a"><rect x="346" y="316" width="298" height="112"/><rect x="346" y="444" width="298" height="112"/><rect x="346" y="572" width="298" height="112"/></g>
+      <g fill="#f8f2e0"><path d="M362 340h22v88h-22ZM436 352h26v76h-26ZM560 460h20v96h-20ZM380 600h26v84h-26Z"/></g><g fill="#2f5239"><path d="M388 330h20v98h-20ZM584 470h24v86h-24ZM410 590h22v94h-22Z"/></g><g fill="#a9c09c"><path d="M412 346h20v82h-20ZM612 456h18v100h-18ZM436 606h24v78h-24ZM464 596h18v88h-18Z"/></g>
+      <path fill="#e6d9b6" d="M536 390h70l-8 38h-54Z"/><path fill="#6f9169" d="M571 392q-60-10-52-50 44 0 52 50 4-56 48-54 6 46-48 54ZM380 556q-14-60 24-66 40 4 30 66Z"/><circle cx="570" cy="642" r="42" fill="#e6d9b6"/></g>
+    <rect x="-800" y="700" width="1600" height="100" fill="#c6b27c"/><path stroke="#a8935f" stroke-width="3" d="M-800 732H800M-800 768H800"/>
+    <ellipse cx="0" cy="746" rx="330" ry="38" fill="#f8f2e0"/>
+    <g transform="translate(-236 0)"><path fill="#8b784a" d="M-150 700h16v36h-16ZM34 700h16v36H34Z"/>
+    <path fill="#577a55" d="M-142 640V500q0-50 50-50H-8q50 0 50 50V640Z"/><path fill="#46694a" d="M4 452q38 6 38 48V640H0Z"/>
+    <rect x="-126" y="616" width="152" height="50" rx="14" fill="#86a57e"/><path fill="#6f9169" d="M-176 706V590q0-28 28-28t28 28v66H20V590q0-28 28-28t28 28V706Z"/>
+    <rect x="-92" y="540" width="84" height="80" rx="16" fill="#f8f2e0" transform="rotate(-8 -50 580)"/><path fill="none" stroke="#a9c09c" stroke-width="5" d="M-76 566l56-8M-72 588l56-8"/>
+    </g>
+  <g style="pointer-events:none"><radialGradient id="g2" href="#g" cx="0" cy="500" r="540"/><rect x="-800" width="1600" height="800" fill="url(#g2)" opacity=".8"/></g><g id="lamp" style="pointer-events:none"><circle cy="437" r="230" fill="url(#gl2)"/><circle cy="437" r="150" fill="none" stroke="#ffe2a0" stroke-width="5"/><circle cy="437" r="118" fill="#ffd37c" fill-opacity=".28"/></g><g style="pointer-events:none" transform="translate(-181 -258) scale(1.35)"><rect x="86" y="616" width="98" height="12" rx="5" fill="#cfa566"/><path fill="#b08a50" d="M128 628h12v110h-12Z"/><ellipse cx="134" cy="738" rx="34" ry="7" fill="#b08a50"/>
+    <path fill="#6f9169" d="M124 548h10v62h20v8h-50v-8h20Z"/><path fill="#ffd062" d="M104 478h50l24 74H80Z"/><path fill="#fff3c8" d="M104 478h22l-14 74H80Z"/></g></svg>
+  <div class="say"><h2 data-t="livH">หายใจไปกับแสงโคม</h2><p data-t="livP"></p><p id="cue" role="status"></p><button class="next" hidden><span data-t="next"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7"/></svg></button></div>
+  <div class="play"><p id="breMsg"></p><button id="breathe"></button></div>
+</div>
+</section>
+
+<!-- ครัว -->
+<style>
+#moods{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px auto 0;max-width:460px}
+#moods button{background:#12180dcc;color:#fff4d6;border:2px solid #d8a650;padding:6px 18px;min-height:46px}
+#moods button[aria-pressed=true]{background:#f2b654;color:#23200e}
+#kettle{transform-origin:-96px 560px;transform:translate(0,-30px);transition:transform .7s ease-in-out}
+#kettle.boil{animation:rattle .28s linear infinite}
+@keyframes rattle{25%{transform:translate(1.5px,-31px) rotate(.8deg)}75%{transform:translate(-1.5px,-31px) rotate(-.8deg)}}
+#fire,#kSteam,#fillW,#leaves{opacity:0;transition:opacity .6s}#fire.on,#kSteam.on,#fillW.on{opacity:1}
+#leaves.on{animation:drop 1.5s ease-in}@keyframes drop{0%{opacity:1;transform:translateY(-30px)}85%{opacity:1}100%{opacity:0;transform:translateY(62px)}}
+#kettle.pour{transform:translate(92px,-74px) rotate(28deg)}
+#stream{opacity:0}#steam{opacity:0;transition:opacity 1.5s}
+#reply{min-height:1.7em}
+.steam{animation:steam 5s ease-in-out infinite}
+@keyframes steam{50%{transform:translateY(-10px);opacity:.5}}
+</style>
+<section class="room" id="kitchen">
+  <div class="inner">
+  <svg viewBox="-800 0 1600 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect x="-800" width="1600" height="800" fill="#46694a"/><path stroke="#527657" stroke-width="3" d="M-800 460H800M-800 535H800M-800 385H800M-700 385v75M-500 385v75M-300 385v75M300 385v75M500 385v75M700 385v75M-600 460v75M-400 460v75M-200 535v75M200 535v75M400 460v75M600 460v75"/>
+    <g data-d="1"><rect x="-680" y="396" width="360" height="16" rx="4" fill="#c6b27c"/><path fill="#f8f2e0" d="M-650 336h60v60h-60Z"/><path fill="#c6b27c" d="M-654 324h68v14h-68Z"/><path fill="#a9c09c" d="M-560 320h54v76h-54Z"/><path fill="#c6b27c" d="M-564 308h62v14h-62Z"/><path fill="#e6d9b6" d="M-470 356h100q-4 40-34 40h-32q-30 0-34-40Z"/><path fill="#f8f2e0" d="M-464 336h88q-4 20-14 20h-60q-10 0-14-20Z"/>
+    <rect x="330" y="300" width="330" height="10" rx="5" fill="#c6b27c"/><g stroke="#c6b27c" stroke-width="5"><path d="M390 310v30M500 310v30M600 310v30"/></g><path fill="#e6d9b6" d="M350 340h80v50q0 24-24 24h-32q-24 0-24-24Z"/><circle cx="500" cy="386" r="46" fill="#1c3326"/><path fill="#6f9169" d="M600 340q-50 30-36 90 20-10 36-30 16 20 36 30 14-60-36-90Z"/></g>
+    <rect x="-800" y="628" width="1600" height="172" fill="#a07c4a"/><rect x="-800" y="628" width="1600" height="172" fill="url(#plank)"/><rect x="-800" y="612" width="1600" height="24" fill="#f8f2e0"/><path fill="none" stroke="#c6b27c" stroke-width="5" d="M-760 660h220v130h-220ZM-500 660h220v130h-220ZM-240 660H-10v130H-240ZM30 660h230v130H30ZM300 660h220v130H300ZM560 660h220v130H560Z"/><g fill="#6f9169"><circle cx="-36" cy="724" r="8"/><circle cx="56" cy="724" r="8"/><circle cx="-306" cy="724" r="8"/><circle cx="326" cy="724" r="8"/></g>
+<path fill="#c6b27c" d="M-420 560h100l-12 52h-76Z"/><g fill="#a9c09c"><circle cx="-396" cy="552" r="22"/><circle cx="-346" cy="552" r="22"/><circle cx="-370" cy="534" r="22"/></g><path fill="#f8f2e0" d="M340 540h70v72h-70Z"/><path fill="none" stroke="#a9c09c" stroke-width="7" d="M358 540q-10-70-34-90M376 540V430M392 540q8-60 34-84"/>
+  <g style="pointer-events:none"><radialGradient id="g3" href="#g" cx="20" cy="590" r="540"/><rect x="-800" width="1600" height="800" fill="url(#g3)" opacity="0.88"/></g><circle class="flick" cx="18" cy="586" r="170" fill="url(#gl)" style="pointer-events:none"/><rect x="4" y="592" width="28" height="22" rx="4" fill="#ffdc94"/><path style="pointer-events:none" fill="#ffc45c" d="M18 564q15 20 0 34-15-14 0-34Z"/><g style="pointer-events:none"><path fill="#d8a650" d="M-124 404h56v12h-22v26h-12v-26h-22Z"/><path id="fillW" stroke="#cfe3dc" stroke-width="7" stroke-linecap="round" d="M-96 444V492"/>
+    <rect x="-156" y="600" width="120" height="13" rx="5" fill="#2a2f22"/><path fill="#7d7560" d="M-150 590h10v10h-10ZM-52 590h10v10h-10ZM-152 583h114v6h-114Z"/><g id="fire"><circle class="flick" cx="-96" cy="592" r="90" fill="url(#gl)"/><path fill="#ff9d3b" d="M-134 600q-8-9 2-20 9 11 2 20ZM-112 600q-10-11 2-25 11 14 3 25ZM-88 600q-10-11 2-25 11 14 3 25ZM-66 600q-8-9 2-20 9 11 2 20Z"/></g>
+    <g id="kSteam"><g class="steam" fill="none" stroke="#fff4d6" stroke-width="5" stroke-linecap="round"><path d="M20 488q-12-14 0-28t0-26M40 484q-12-14 0-28t0-26"/></g></g>
+    <g id="leaves" fill="#8fb06a"><path d="M-112 440q12-10 20 2-12 8-20-2ZM-98 424q12-10 20 2-12 8-20-2ZM-90 450q12-10 20 2-12 8-20-2ZM-122 456q12-10 20 2-12 8-20-2Z"/></g></g>
+    <g id="kettle" style="pointer-events:none"><path fill="none" stroke="#a8935f" stroke-width="10" d="M-138 512q42-62 84 0"/><path fill="#a9c09c" d="M-158 612q-14-104 62-104t62 104Z"/><path fill="#86a57e" d="M-78 510q54 14 44 102h-42q14-60-2-102Z"/><path fill="#a9c09c" d="M-38 566q30-4 34-40l18 4q-2 54-48 66Z"/><circle cx="-96" cy="502" r="9" fill="#f0cf74"/></g>
+    <path id="stream" stroke="#d08a35" stroke-width="7" stroke-linecap="round" d="M100 508V606"/>
+    <g transform="translate(-25 -153) scale(1.25)"><g id="steam"><g class="steam" fill="none" stroke="#fff4d6" stroke-width="4" stroke-linecap="round"><path d="M86 536q-12-14 0-26t0-24M112 536q-12-14 0-26t0-24"/></g></g>
+      <clipPath id="cc"><path d="M57 556h86q0 53-31 53H88q-31 0-31-53Z"/></clipPath><path fill="none" stroke="#f3e3b8" stroke-width="7" d="M143 570q28-3 24 15t-34 14"/><path fill="#fff4d6" fill-opacity=".22" stroke="#fff4d6" stroke-width="4" d="M54 554h92q0 58-34 58H88q-34 0-34-58Z"/><g clip-path="url(#cc)"><rect id="tea" x="50" y="610" width="100" height="60" fill="#cf8630"/></g><path stroke="#fff4d6" stroke-width="3" stroke-dasharray="5 5" d="M60 571h80"/></g></svg>
+  <div class="say"><h2 data-t="kitH">รินชาให้ตัวเอง</h2><p data-t="kitP"></p>
+    <div id="moods" role="group"></div><p id="reply" role="status"></p><button class="next" hidden><span data-t="next"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7"/></svg></button></div>
+  <div class="play"><p id="teaMsg" role="status"></p><button id="pour" class="hold"></button></div>
+</div>
+</section>
+
+<!-- ห้องน้ำ: อาบน้ำ ล้างเรื่องกังวล -->
+<style>
+#foam{transform:translateY(60px);transition:transform 3.5s ease-out}#bath.wet #foam{transform:none}
+#flow{opacity:0;transition:opacity .4s}#flow.on{opacity:1}
+.bub{opacity:0;pointer-events:none;transition:opacity 1s;animation:bob 6s ease-in-out infinite}
+.bub.on{opacity:1;pointer-events:auto}.bub.pop{opacity:0;pointer-events:none;transition:opacity .25s}
+.bub text{font:700 16px Anuphan,"Noto Sans Thai",sans-serif;fill:#fff8e4;text-anchor:middle}
+@keyframes bob{50%{transform:translateY(-12px)}}
+#own{display:flex;gap:8px;justify-content:center;max-width:440px;margin:0 auto}
+#own[hidden]{display:none}
+#own input{flex:1;font:600 17px Anuphan,"Noto Sans Thai",sans-serif;min-height:50px;border-radius:99px;border:2px solid #f2b654;background:#12180df2;color:#fff4d6;padding:8px 18px}
+#own input::placeholder{color:#e3d3a6;opacity:1}
+</style>
+<section class="room" id="bath">
+  <div class="inner">
+  <svg viewBox="-800 0 1600 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect x="-800" width="1600" height="800" fill="#a9c09c"/><path stroke="#bccfb0" stroke-width="4" d="M-800 420H800M-800 500H800M-800 580H800M-800 660H800M-720 420V716M-640 420V716M-560 420V716M-480 420V716M-400 420V716M-320 420V716M-240 420V716M-160 420V716M-80 420V716M0 420V716M80 420V716M160 420V716M240 420V716M320 420V716M400 420V716M480 420V716M560 420V716M640 420V716M720 420V716"/>
+    <g data-d="1"><rect x="-560" y="380" width="200" height="12" rx="6" fill="#a8935f"/><path fill="#f8f2e0" d="M-530 384h90v190h-90Z"/><path fill="#e6d9b6" d="M-530 536h90v12h-90ZM-530 554h90v6h-90Z"/><path fill="#46694a" d="M-426 384h48v130h-48Z"/>
+    <circle cx="440" cy="390" r="92" fill="#a8935f"/><circle cx="440" cy="390" r="80" fill="#d3dfc4"/><path fill="#edf3df" d="M384 446L486 324q34 26 34 66L436 470q-32 0-52-24Z"/><rect x="340" y="560" width="220" height="14" rx="4" fill="#a8935f"/><path fill="#f8f2e0" d="M370 496h44v64h-44Z"/><path fill="#6f9169" d="M430 520h40v40h-40Z"/><path fill="#e6d9b6" d="M494 526h50l-6 34h-38Z"/><path fill="#577a55" d="M518 528q-44-10-40-44 36 2 40 44 4-46 42-46 0 40-42 46Z"/></g>
+    <rect x="-800" y="716" width="1600" height="84" fill="#c6b27c"/><path stroke="#a8935f" stroke-width="3" d="M-800 756H800"/>
+    <rect x="-800" y="612" width="1600" height="104" fill="#4a4534"/><rect x="-799" y="613" width="66" height="33" rx="13" fill="#91876a"/><rect x="-731" y="613" width="40" height="33" rx="13" fill="#786f58"/><rect x="-689" y="613" width="46" height="33" rx="13" fill="#867c63"/><rect x="-641" y="613" width="52" height="33" rx="13" fill="#91876a"/><rect x="-587" y="613" width="61" height="33" rx="13" fill="#91876a"/><rect x="-524" y="613" width="55" height="33" rx="13" fill="#786f58"/><rect x="-467" y="613" width="57" height="33" rx="13" fill="#867c63"/><rect x="-408" y="613" width="60" height="33" rx="13" fill="#9a8f74"/><rect x="-346" y="613" width="63" height="33" rx="13" fill="#9a8f74"/><rect x="-281" y="613" width="53" height="33" rx="13" fill="#9a8f74"/><rect x="-226" y="613" width="55" height="33" rx="13" fill="#867c63"/><rect x="-169" y="613" width="41" height="33" rx="13" fill="#867c63"/><rect x="-126" y="613" width="43" height="33" rx="13" fill="#91876a"/><rect x="-81" y="613" width="36" height="33" rx="13" fill="#867c63"/><rect x="-43" y="613" width="50" height="33" rx="13" fill="#91876a"/><rect x="9" y="613" width="36" height="33" rx="13" fill="#786f58"/><rect x="47" y="613" width="70" height="33" rx="13" fill="#867c63"/><rect x="119" y="613" width="64" height="33" rx="13" fill="#786f58"/><rect x="185" y="613" width="57" height="33" rx="13" fill="#867c63"/><rect x="244" y="613" width="69" height="33" rx="13" fill="#91876a"/><rect x="315" y="613" width="48" height="33" rx="13" fill="#9a8f74"/><rect x="365" y="613" width="66" height="33" rx="13" fill="#91876a"/><rect x="433" y="613" width="58" height="33" rx="13" fill="#aa9d7e"/><rect x="493" y="613" width="62" height="33" rx="13" fill="#91876a"/><rect x="557" y="613" width="38" height="33" rx="13" fill="#867c63"/><rect x="597" y="613" width="52" height="33" rx="13" fill="#91876a"/><rect x="651" y="613" width="55" height="33" rx="13" fill="#786f58"/><rect x="708" y="613" width="57" height="33" rx="13" fill="#9a8f74"/><rect x="767" y="613" width="32" height="33" rx="13" fill="#aa9d7e"/><rect x="-799" y="648" width="42" height="33" rx="13" fill="#9a8f74"/><rect x="-755" y="648" width="56" height="33" rx="13" fill="#91876a"/><rect x="-697" y="648" width="66" height="33" rx="13" fill="#aa9d7e"/><rect x="-629" y="648" width="41" height="33" rx="13" fill="#867c63"/><rect x="-586" y="648" width="38" height="33" rx="13" fill="#786f58"/><rect x="-546" y="648" width="69" height="33" rx="13" fill="#91876a"/><rect x="-475" y="648" width="51" height="33" rx="13" fill="#9a8f74"/><rect x="-422" y="648" width="48" height="33" rx="13" fill="#9a8f74"/><rect x="-372" y="648" width="57" height="33" rx="13" fill="#91876a"/><rect x="-313" y="648" width="44" height="33" rx="13" fill="#aa9d7e"/><rect x="-267" y="648" width="43" height="33" rx="13" fill="#91876a"/><rect x="-222" y="648" width="68" height="33" rx="13" fill="#9a8f74"/><rect x="-152" y="648" width="40" height="33" rx="13" fill="#867c63"/><rect x="-110" y="648" width="53" height="33" rx="13" fill="#91876a"/><rect x="-55" y="648" width="37" height="33" rx="13" fill="#9a8f74"/><rect x="-16" y="648" width="36" height="33" rx="13" fill="#786f58"/><rect x="22" y="648" width="45" height="33" rx="13" fill="#867c63"/><rect x="69" y="648" width="59" height="33" rx="13" fill="#867c63"/><rect x="130" y="648" width="58" height="33" rx="13" fill="#aa9d7e"/><rect x="190" y="648" width="60" height="33" rx="13" fill="#91876a"/><rect x="252" y="648" width="61" height="33" rx="13" fill="#9a8f74"/><rect x="315" y="648" width="47" height="33" rx="13" fill="#786f58"/><rect x="364" y="648" width="67" height="33" rx="13" fill="#9a8f74"/><rect x="433" y="648" width="68" height="33" rx="13" fill="#91876a"/><rect x="503" y="648" width="55" height="33" rx="13" fill="#91876a"/><rect x="560" y="648" width="54" height="33" rx="13" fill="#867c63"/><rect x="616" y="648" width="63" height="33" rx="13" fill="#aa9d7e"/><rect x="681" y="648" width="47" height="33" rx="13" fill="#867c63"/><rect x="730" y="648" width="37" height="33" rx="13" fill="#786f58"/><rect x="769" y="648" width="30" height="33" rx="13" fill="#aa9d7e"/><rect x="-799" y="683" width="57" height="33" rx="13" fill="#786f58"/><rect x="-740" y="683" width="62" height="33" rx="13" fill="#aa9d7e"/><rect x="-676" y="683" width="49" height="33" rx="13" fill="#aa9d7e"/><rect x="-625" y="683" width="53" height="33" rx="13" fill="#91876a"/><rect x="-570" y="683" width="41" height="33" rx="13" fill="#9a8f74"/><rect x="-527" y="683" width="61" height="33" rx="13" fill="#aa9d7e"/><rect x="-464" y="683" width="54" height="33" rx="13" fill="#867c63"/><rect x="-408" y="683" width="56" height="33" rx="13" fill="#9a8f74"/><rect x="-350" y="683" width="46" height="33" rx="13" fill="#91876a"/><rect x="-302" y="683" width="41" height="33" rx="13" fill="#867c63"/><rect x="-259" y="683" width="52" height="33" rx="13" fill="#867c63"/><rect x="-205" y="683" width="67" height="33" rx="13" fill="#9a8f74"/><rect x="-136" y="683" width="57" height="33" rx="13" fill="#9a8f74"/><rect x="-77" y="683" width="65" height="33" rx="13" fill="#91876a"/><rect x="-10" y="683" width="49" height="33" rx="13" fill="#867c63"/><rect x="41" y="683" width="41" height="33" rx="13" fill="#867c63"/><rect x="84" y="683" width="69" height="33" rx="13" fill="#9a8f74"/><rect x="155" y="683" width="43" height="33" rx="13" fill="#aa9d7e"/><rect x="200" y="683" width="54" height="33" rx="13" fill="#91876a"/><rect x="256" y="683" width="45" height="33" rx="13" fill="#9a8f74"/><rect x="303" y="683" width="47" height="33" rx="13" fill="#9a8f74"/><rect x="352" y="683" width="47" height="33" rx="13" fill="#867c63"/><rect x="401" y="683" width="52" height="33" rx="13" fill="#9a8f74"/><rect x="455" y="683" width="56" height="33" rx="13" fill="#aa9d7e"/><rect x="513" y="683" width="59" height="33" rx="13" fill="#867c63"/><rect x="574" y="683" width="46" height="33" rx="13" fill="#867c63"/><rect x="622" y="683" width="39" height="33" rx="13" fill="#9a8f74"/><rect x="663" y="683" width="46" height="33" rx="13" fill="#9a8f74"/><rect x="711" y="683" width="52" height="33" rx="13" fill="#786f58"/><rect x="765" y="683" width="34" height="33" rx="13" fill="#867c63"/><ellipse cx="0" cy="748" rx="250" ry="24" fill="#6f9169"/>
+    <path fill="none" stroke="#a8935f" stroke-width="13" d="M-196 730V520q0-36 34-36t34 32v14"/><circle cx="-196" cy="566" r="13" fill="#f0b64f"/>
+    <path id="flow" stroke="#d9ead4" stroke-width="11" stroke-linecap="round" d="M-128 534V600"/>
+    <g id="foam" fill="#f8f2e0"><circle cx="-140" cy="584" r="22"/><circle cx="-104" cy="574" r="28"/><circle cx="-62" cy="580" r="26"/><circle cx="-20" cy="570" r="30"/><circle cx="24" cy="578" r="27"/><circle cx="66" cy="570" r="30"/><circle cx="108" cy="577" r="27"/><circle cx="142" cy="586" r="20"/><path fill="#f0b64f" d="M52 556q-6-26 14-30-2-22 20-22t20 18l14 4-12 8q24 2 30-10 4 32-24 40H66q-10 0-14-8Z"/><circle cx="90" cy="520" r="3.5" fill="#23200e"/></g>
+    <path fill="#a8935f" d="M-128 690l-22 48h20l24-44ZM128 690l22 48h-20l-24-44Z"/><path fill="#f8f2e0" d="M-172 592H172q-4 112-92 112H-80q-88 0-92-112Z"/><path fill="#e6d9b6" d="M120 592h52q-4 112-92 112H40q76-20 80-112Z"/><rect x="-184" y="582" width="368" height="20" rx="10" fill="#fff8e4"/>
+    <g style="pointer-events:none"><radialGradient id="g4" href="#g" cx="0" cy="650" r="540"/><rect x="-800" width="1600" height="800" fill="url(#g4)" opacity="1"/></g><circle class="flick" cx="0" cy="660" r="300" fill="url(#gl)" style="pointer-events:none"/><circle class="flick" cx="-160" cy="700" r="110" fill="url(#gl)" style="pointer-events:none"/><circle class="flick" cx="160" cy="700" r="110" fill="url(#gl)" style="pointer-events:none"/><rect x="-172" y="712" width="24" height="34" rx="4" fill="#fff0c8"/><path style="pointer-events:none" fill="#ffc45c" d="M-160 678q15 20 0 34-15-14 0-34Z"/><rect x="148" y="720" width="24" height="26" rx="4" fill="#fff0c8"/><path style="pointer-events:none" fill="#ffc45c" d="M160 686q15 20 0 34-15-14 0-34Z"/>
+    <g class="bub" role="button" tabindex="0" data-b="0" style="animation-delay:-0.0s"><circle cx="-122" cy="400" r="56" fill="#ffd98a" fill-opacity=".2" stroke="#ffe9b8" stroke-width="3"/><path fill="none" stroke="#fff4d6" stroke-width="5" stroke-linecap="round" d="M-160 382q8-16 22-20"/><text x="-122" y="406"></text></g><g class="bub" role="button" tabindex="0" data-b="1" style="animation-delay:-1.3s"><circle cx="0" cy="372" r="56" fill="#ffd98a" fill-opacity=".2" stroke="#ffe9b8" stroke-width="3"/><path fill="none" stroke="#fff4d6" stroke-width="5" stroke-linecap="round" d="M-38 354q8-16 22-20"/><text x="0" y="378"></text></g><g class="bub" role="button" tabindex="0" data-b="2" style="animation-delay:-2.6s"><circle cx="122" cy="404" r="56" fill="#ffd98a" fill-opacity=".2" stroke="#ffe9b8" stroke-width="3"/><path fill="none" stroke="#fff4d6" stroke-width="5" stroke-linecap="round" d="M84 386q8-16 22-20"/><text x="122" y="410"></text></g><g class="bub" role="button" tabindex="0" data-b="3" style="animation-delay:-3.9000000000000004s"><circle cx="-124" cy="520" r="56" fill="#ffd98a" fill-opacity=".2" stroke="#ffe9b8" stroke-width="3"/><path fill="none" stroke="#fff4d6" stroke-width="5" stroke-linecap="round" d="M-162 502q8-16 22-20"/><text x="-124" y="526"></text></g><g class="bub" role="button" tabindex="0" data-b="4" style="animation-delay:-5.2s"><circle cx="0" cy="494" r="56" fill="#ffd98a" fill-opacity=".2" stroke="#ffe9b8" stroke-width="3"/><path fill="none" stroke="#fff4d6" stroke-width="5" stroke-linecap="round" d="M-38 476q8-16 22-20"/><text x="0" y="500"></text></g><g class="bub" role="button" tabindex="0" data-b="5" style="animation-delay:-6.5s"><circle cx="124" cy="522" r="56" fill="#ffd98a" fill-opacity=".2" stroke="#ffe9b8" stroke-width="3"/><path fill="none" stroke="#fff4d6" stroke-width="5" stroke-linecap="round" d="M86 504q8-16 22-20"/><text x="124" y="528"></text></g>
+  </svg>
+  <div class="say"><h2 data-t="batH">ล้างวันนี้ออกไป</h2><p data-t="batP"></p><button class="next" hidden><span data-t="next"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7"/></svg></button></div>
+  <div class="play"><p id="batMsg" role="status"></p><button id="tap"></button>
+    <form id="own" hidden><input id="worry" maxlength="40" autocomplete="off"><button id="blow"></button></form></div>
+</div>
+</section>
+
+<!-- ห้องเซียมซี -->
+<style>
+#tube{cursor:grab;transform-origin:0 660px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#tube.shake{animation:shake .7s ease-in-out}
+@keyframes shake{20%{transform:rotate(-7deg)}45%{transform:rotate(7deg)}70%{transform:rotate(-4deg)}}
+#pick{transition:transform .35s ease-out}
+#stick{opacity:0;pointer-events:none;transform:translate(30px,768px) rotate(172deg)}
+#stick.fall{opacity:1;pointer-events:auto;animation:tumble 1.15s cubic-bezier(.45,0,.9,.6)}
+@keyframes tumble{0%{transform:translate(2px,430px) rotate(-90deg)}30%{transform:translate(46px,372px) rotate(-30deg)}76%{transform:translate(40px,768px) rotate(150deg)}88%{transform:translate(34px,744px) rotate(182deg)}100%{transform:translate(30px,768px) rotate(172deg)}}
+#stick.held{opacity:1;pointer-events:none;transform:translate(0,470px) rotate(352deg) scale(1.7);transition:transform 1.1s cubic-bezier(.3,.8,.3,1)}
+#siamsi button{margin-top:18px}
+</style>
+<section class="room" id="siamsi">
+  <div class="inner">
+  <svg viewBox="-800 0 1600 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect x="-800" width="1600" height="800" fill="#f3ebd2"/>
+    <rect x="-800" y="0" width="1600" height="706" fill="#a07c4a"/><rect x="-800" width="1600" height="706" fill="url(#plank)"/><circle cx="0" cy="530" r="204" fill="#a8935f"/><circle cx="0" cy="530" r="190" fill="#dfe9cd"/><clipPath id="c"><circle cx="0" cy="530" r="190"/></clipPath>
+    <g clip-path="url(#c)"><path fill="#b9cda9" d="M-200 560q90-90 200-20t200-30v220h-400Z"/><path fill="none" stroke="#6f9169" stroke-width="12" d="M-150 720V330M-112 720V300M140 720V330"/><path stroke="#dfe9cd" stroke-width="4" d="M-160 440h20M-160 560h20M-122 400h20M-122 520h20M130 430h20M130 550h20"/><path fill="#577a55" d="M-112 420q50-20 70 20-46 10-70-20ZM-150 480q40-6 56 28-38 6-56-28ZM140 420q-50-24-72 14 44 16 72-14ZM140 500q-40-4-56 28 38 6 56-28Z"/></g>
+    <g data-d="1"><path fill="#e6d9b6" d="M-590 250h190v320h-190Z"/><path fill="#f8f2e0" d="M-572 280h154v260h-154Z"/><rect x="-606" y="240" width="222" height="14" rx="7" fill="#a8935f"/><rect x="-606" y="566" width="222" height="14" rx="7" fill="#a8935f"/><path fill="none" stroke="#577a55" stroke-width="6" d="M-500 520q-10-100 20-200"/><path fill="#6f9169" d="M-498 440q-50-10-54-54 50 4 54 54ZM-492 390q50-10 52-56-50 8-52 56ZM-484 330q-34-6-40-40 40 4 40 40Z"/>
+    <rect x="400" y="560" width="230" height="16" rx="4" fill="#a8935f"/><path fill="#8b784a" d="M420 576h14v130h-14ZM596 576h14v130h-14Z"/><path fill="#6f9169" d="M476 490h70q14 40-10 70h-50q-24-30-10-70Z"/><path fill="none" stroke="#46694a" stroke-width="6" d="M510 492q-4-90-50-130M512 492q6-110 50-160"/><g fill="#f8f2e0"><circle cx="458" cy="354" r="26"/><circle cx="566" cy="326" r="30"/></g><g fill="#f0cf74"><circle cx="458" cy="354" r="9"/><circle cx="566" cy="326" r="10"/></g></g>
+    <rect x="-800" y="706" width="1600" height="94" fill="#a9c09c"/><path stroke="#86a57e" stroke-width="6" d="M-800 752H800M-400 706v94M0 752v48M400 706v94"/>
+    <path fill="#8b784a" d="M-160 690h24l-8 70h-24ZM136 690h24l8 70h-24Z"/><rect x="-184" y="664" width="368" height="30" rx="8" fill="#a8935f"/><rect x="-184" y="664" width="368" height="10" rx="5" fill="#c6b27c"/>
+    <path fill="#f8f2e0" d="M-160 640h58q-4 26-20 26h-18q-16 0-20-26Z"/><ellipse cx="-131" cy="640" rx="29" ry="6" fill="#6f9169"/>
+    <rect x="112" y="612" width="34" height="52" rx="4" fill="#f8f2e0"/><path fill="#f0cf74" d="M129 574q15 20 0 34-15-14 0-34Z"/>
+    <g id="tube"><g stroke-linecap="round" stroke-width="10" stroke="#c6b27c"><path d="M-34 560L-50 456M-20 560L-26 440M22 560L30 446M36 560L54 462"/></g><g stroke-width="10" stroke-linecap="round" stroke="#6f9169"><path d="M-50 456l2 14M-26 440l1 14M30 446l-1 14M54 462l-3 14"/></g>
+      <g id="pick"><path stroke="#f0cf74" stroke-width="12" stroke-linecap="round" d="M2 580V450"/><path stroke="#2f5239" stroke-width="12" stroke-linecap="round" d="M2 450v16"/></g>
+      <ellipse cx="0" cy="534" rx="56" ry="13" fill="#1c3326"/><path fill="#2f5239" d="M-56 534a56 13 0 0 0 112 0V652a56 13 0 0 1-112 0Z"/><path fill="#1c3326" d="M26 545q20-3 30-11V652q-8 8-30 11Z"/><path fill="none" stroke="#f0cf74" stroke-width="4" d="M-56 562a56 13 0 0 0 112 0M-56 636a56 13 0 0 0 112 0"/><circle cx="-8" cy="610" r="22" fill="#f8f2e0"/><path fill="#6f9169" d="M-8 626q-18-14 0-34 18 20 0 34Z"/></g>
+  <g style="pointer-events:none"><radialGradient id="g5" href="#g" cx="70" cy="590" r="540"/><rect x="-800" width="1600" height="800" fill="url(#g5)" opacity="1"/></g><circle class="flick" cx="129" cy="588" r="190" fill="url(#gl)" style="pointer-events:none"/><circle class="flick" cx="-131" cy="640" r="60" fill="url(#gl)" style="pointer-events:none"/><path style="pointer-events:none" fill="#ffc45c" d="M129 574q15 20 0 34-15-14 0-34Z"/><g id="stick" role="button" tabindex="0"><circle class="flick" r="105" fill="url(#gl)"/><rect x="-85" y="-32" width="170" height="64" fill="transparent"/><rect x="-66" y="-7" width="132" height="14" rx="7" fill="#ffd062"/><path fill="#fff0c0" d="M-60-5h114v3h-114Z"/><rect x="48" y="-7" width="18" height="14" rx="7" fill="#6f9169"/></g></svg>
+  <div class="say"><h2 data-t="siaH">ห้องที่เงียบที่สุดในบ้าน</h2><p id="ask">นึกถึงเรื่องที่อยากได้กำลังใจ แล้วเขย่าเบา ๆ หนึ่งวันรับได้หนึ่งใบ</p><button id="draw">เขย่าเซียมซี</button></div>
+</div>
+</section>
+
+<!-- ใบเซียมซี -->
+<style>
+#slip{background:radial-gradient(circle at 50% 40%,#7a5a24,#2d3319 48%,#151b0e 95%);}#slip .inner{padding:clamp(76px,8vw,92px) 20px clamp(48px,8vw,88px)}
+#card{position:relative;max-width:460px;margin:auto;background:#f6e6ba;color:#1c2a18;border-radius:230px 230px 20px 20px;padding:18px 18px 28px;box-shadow:0 0 90px #f2a94a66}
+#art::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#ff9f3818,#5a350a88)}
+#art{position:relative;border-radius:212px 212px 8px 8px;overflow:hidden;background:var(--mist)}
+#art svg{display:block;width:100%}
+#card h2{margin-top:6px;font-size:36px}
+#num{margin-top:18px;font-weight:600;color:#3c5a36}
+#card p{padding-inline:10px}
+#act{background:#e0cf97;border-radius:14px;padding:14px 16px!important;margin-top:18px}
+#act b{display:block}
+#text{font-weight:700;font-size:1.08em}
+#more{text-align:start;text-wrap:pretty}
+#think{font:600 1.1em/1.5 Maitree,"Noto Serif Thai",serif;color:#3c5a36;margin-top:16px}
+#toGarden[hidden]{display:none}
+#card button{margin-top:18px;background:#2f5239;color:#fff4d6}
+#card.in{animation:rise .9s cubic-bezier(.2,.8,.3,1)}
+@keyframes rise{from{transform:translateY(60px) rotate(-3deg)}}
+</style>
+<section class="room" id="slip">
+  <div class="inner">
+  <svg viewBox="-800 0 1600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#0f150b" opacity=".45"><path d="M-800 120q220-60 330 90-210 60-330-90ZM-760 420q200-90 340 40-190 100-340-40ZM-800 700q180-120 320-10-150 120-320 10ZM800 80q-220-20-300 140 220 30 300-140ZM780 380q-210-60-330 80 200 80 330-80ZM800 660q-200-80-320 40 170 100 320-40Z"/></g></svg>
+  <article id="card" aria-live="polite">
+    <div id="art"></div><p id="num"></p><h2 id="title"></h2><p id="text"></p><p id="more"></p><p id="think"></p><p id="act"></p><button id="toGarden" data-t="toG"></button> <button id="copy"></button><p id="msg" role="status"></p>
+  </article>
+</div>
+</section>
+
+<!-- ระเบียง: รดน้ำต้นไม้ -->
+<style>
+.lf{transform:scale(0);transition:transform 1.8s cubic-bezier(.3,1.2,.4,1)}.lf.on{transform:none}
+#stem{stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset 2s ease-out,opacity .3s}
+.pt{fill:#fff0cf}#plant[data-k="1"] .pt{fill:#f6b79c}#plant[data-k="2"] .pt{fill:#ffd56e}#plant[data-k="3"] .pt{fill:#f3a3a8}
+#can{cursor:pointer;transform-origin:128px 660px;transition:transform .9s ease-in-out}#can.tip{transform:translate(-22px,-236px) rotate(-34deg)}
+#rain{opacity:0;transition:opacity .3s}#rain.on{opacity:1}#rain path{animation:fall .7s linear infinite}
+#pour2[hidden]{display:none}
+</style>
+<section class="room" id="garden">
+  <div class="inner">
+  <svg viewBox="-800 0 1600 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect x="-800" width="1600" height="800" fill="#9db59a"/><path fill="#7f9f7a" d="M-800 420Q-560 240-300 390T160 350T520 300T800 400V800H-800Z"/><rect x="-800" y="350" width="1600" height="150" fill="url(#mist)"/><path fill="#5f8658" d="M-800 540q60-80 130-20 60-90 140-10 70-80 150 0 60-60 140 10 70-70 150 0 70-80 150-6 60-70 140 0 70-80 150-4 60-70 140 0 70-70 150 0 60-60 160 10V800H-800Z"/>
+    <g fill="#5d4c30"><path d="M-480 720L-470 0h34l10 720ZM520 720L528 0h28l12 720Z"/></g>
+    <rect x="-800" y="694" width="1600" height="106" fill="#a07c4a"/><path stroke="#6b5130" stroke-width="3" d="M-800 724H800M-800 760H800"/>
+    <g fill="#a07c4a"><path d="M-800 560H800v18H-800ZM-800 660H800v12H-800Z"/><path d="M-700 578h12v116h-12ZM-600 578h12v116h-12ZM-500 578h12v116h-12ZM-400 578h12v116h-12ZM-300 578h12v116h-12ZM-200 578h12v116h-12ZM-100 578h12v116h-12ZM88 578h12v116h-12ZM188 578h12v116h-12ZM288 578h12v116h-12ZM388 578h12v116h-12ZM488 578h12v116h-12ZM588 578h12v116h-12ZM688 578h12v116h-12Z"/></g>
+    <path fill="#80603a" d="M-800 0H800V40H-800Z"/>
+    <g style="pointer-events:none"><radialGradient id="g7" href="#g" cx="0" cy="600" r="600"/><rect x="-800" width="1600" height="800" fill="url(#g7)" opacity=".86"/></g>
+    <circle class="flick" cx="-140" cy="672" r="170" fill="url(#gl)" style="pointer-events:none"/><rect x="-162" y="640" width="44" height="7" rx="3" fill="#a8935f"/><rect x="-158" y="647" width="36" height="52" fill="#ffdc94"/><path stroke="#a8935f" stroke-width="4" fill="none" d="M-158 647v52M-122 647v52M-156 640q16-32 32 0"/><rect x="-164" y="698" width="48" height="8" rx="3" fill="#a8935f"/><path style="pointer-events:none" fill="#ffc45c" d="M-140 656q15 20 0 34-15-14 0-34Z"/>
+    <circle cx="0" cy="560" r="180" fill="url(#gl)" opacity=".55" style="pointer-events:none"/>
+    <g id="shelf"></g>
+    <ellipse cx="0" cy="718" rx="76" ry="10" fill="#33270f" opacity=".6"/><g id="plant"><path id="stem" pathLength="1" fill="none" stroke="#7aa858" stroke-width="8" stroke-linecap="round" d="M0 632C-14 580 14 530 0 448"/><g class="lf" data-s="1" style="transform-origin:-3px 602px"><g transform="translate(-3 602) rotate(-58) scale(0.55)"><path fill="#8fbf6a" d="M0 0Q-26-26 0-74 26-26 0 0Z"/><path fill="#6fa050" d="M0 0Q26-26 0-74Z"/></g></g><g class="lf" data-s="1" style="transform-origin:-3px 602px"><g transform="translate(-3 602) rotate(58) scale(0.55)"><path fill="#8fbf6a" d="M0 0Q-26-26 0-74 26-26 0 0Z"/><path fill="#6fa050" d="M0 0Q26-26 0-74Z"/></g></g><g class="lf" data-s="2" style="transform-origin:-1px 570px"><g transform="translate(-1 570) rotate(-64) scale(0.95)"><path fill="#8fbf6a" d="M0 0Q-26-26 0-74 26-26 0 0Z"/><path fill="#6fa050" d="M0 0Q26-26 0-74Z"/></g></g><g class="lf" data-s="2" style="transform-origin:1px 548px"><g transform="translate(1 548) rotate(62) scale(0.95)"><path fill="#8fbf6a" d="M0 0Q-26-26 0-74 26-26 0 0Z"/><path fill="#6fa050" d="M0 0Q26-26 0-74Z"/></g></g><g class="lf" data-s="2" style="transform-origin:4px 522px"><g transform="translate(4 522) rotate(-54) scale(0.8)"><path fill="#8fbf6a" d="M0 0Q-26-26 0-74 26-26 0 0Z"/><path fill="#6fa050" d="M0 0Q26-26 0-74Z"/></g></g><path class="lf" data-s="3" style="transform-origin:3px 520px" stroke="#7aa858" stroke-width="6" stroke-linecap="round" fill="none" d="M4 520Q34 508 50 484M2 500Q-30 492 -46 470"/><g class="lf fl" data-s="3" style="transform-origin:0px 436px"><g transform="translate(0 436) scale(1.25)"><ellipse class="pt" cy="-25" rx="13" ry="24" transform="rotate(0)"/><ellipse class="pt" cy="-25" rx="13" ry="24" transform="rotate(45)"/><ellipse class="pt" cy="-25" rx="13" ry="24" transform="rotate(90)"/><ellipse class="pt" cy="-25" rx="13" ry="24" transform="rotate(135)"/><ellipse class="pt" cy="-25" rx="13" ry="24" transform="rotate(180)"/><ellipse class="pt" cy="-25" rx="13" ry="24" transform="rotate(225)"/><ellipse class="pt" cy="-25" rx="13" ry="24" transform="rotate(270)"/><ellipse class="pt" cy="-25" rx="13" ry="24" transform="rotate(315)"/><circle r="13" fill="#d98a2f"/><circle r="7" fill="#ffd062"/></g></g><g class="lf fl" data-s="3" style="transform-origin:54px 476px"><g transform="translate(54 476) scale(0.75)"><ellipse class="pt" cy="-25" rx="13" ry="24" transform="rotate(0)"/><ellipse class="pt" cy="-25" rx="13" ry="24" transform="rotate(45)"/><ellipse class="pt" cy="-25" rx="13" ry="24" transform="rotate(90)"/><ellipse class="pt" cy="-25" rx="13" ry="24" transform="rotate(135)"/><ellipse class="pt" cy="-25" rx="13" ry="24" transform="rotate(180)"/><ellipse class="pt" cy="-25" rx="13" ry="24" transform="rotate(225)"/><ellipse class="pt" cy="-25" rx="13" ry="24" transform="rotate(270)"/><ellipse class="pt" cy="-25" rx="13" ry="24" transform="rotate(315)"/><circle r="13" fill="#d98a2f"/><circle r="7" fill="#ffd062"/></g></g><g class="lf fl" data-s="3" style="transform-origin:-50px 462px"><g transform="translate(-50 462) scale(0.75)"><ellipse class="pt" cy="-25" rx="13" ry="24" transform="rotate(0)"/><ellipse class="pt" cy="-25" rx="13" ry="24" transform="rotate(45)"/><ellipse class="pt" cy="-25" rx="13" ry="24" transform="rotate(90)"/><ellipse class="pt" cy="-25" rx="13" ry="24" transform="rotate(135)"/><ellipse class="pt" cy="-25" rx="13" ry="24" transform="rotate(180)"/><ellipse class="pt" cy="-25" rx="13" ry="24" transform="rotate(225)"/><ellipse class="pt" cy="-25" rx="13" ry="24" transform="rotate(270)"/><ellipse class="pt" cy="-25" rx="13" ry="24" transform="rotate(315)"/><circle r="13" fill="#d98a2f"/><circle r="7" fill="#ffd062"/></g></g></g>
+    <path fill="#c98a5a" d="M-56 640H56L42 716H-42Z"/><path fill="#a96d42" d="M20 640H56L42 716H12Z"/><rect x="-64" y="624" width="128" height="22" rx="6" fill="#d89a68"/><ellipse cx="0" cy="626" rx="54" ry="7" fill="#4a3420"/>
+    <g id="rain" stroke="#cfe3dc" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 12" style="pointer-events:none"><path d="M-14 470V618M0 474V620M14 472V618"/></g>
+    <g id="can" role="button" tabindex="0"><rect x="66" y="604" width="130" height="110" fill="transparent"/><path fill="none" stroke="#6f9169" stroke-width="9" d="M150 640q46 4 30 60M108 640q20-34 42 0"/><path fill="none" stroke="#8fae7c" stroke-width="11" d="M110 690L74 644"/><path fill="#a9c79a" d="M60 646l22-20 8 8-22 20Z"/><path fill="#8fae7c" d="M100 640h60l6 72h-72Z"/><path fill="#6f9169" d="M140 640h20l6 72h-28Z"/></g>
+  </svg>
+  <div class="say"><h2 data-t="garH">รดน้ำต้นไม้ของคุณ</h2><p data-t="garP"></p><button class="next" hidden><span data-t="next"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7"/></svg></button></div>
+  <div class="play"><p id="garMsg" role="status"></p><button id="pour2"></button></div>
+</div>
+</section>
+
+<!-- ห้องนอน -->
+<style>
+#night{background:#16200f}#night .inner{padding-bottom:350px}
+#ground{background:#12180dcc;border:2px solid #d8a650;border-radius:22px;max-width:520px;margin:22px auto 0;padding:18px 18px 22px}
+#ground p{margin-top:0}#ground b{display:block;font:600 40px/1.3 Maitree,serif;color:#ffcb70}#ground button{margin-top:14px}
+#wall{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:26px auto 0;padding:0;max-width:860px}
+#wall li{text-shadow:none;width:112px;background:#ecd9a4;color:#1c2a18;border-radius:52px 52px 8px 8px;padding:7px 7px 10px;font-size:15px;line-height:1.35}
+#wall svg{display:block;width:100%;border-radius:45px 45px 4px 4px;background:var(--mist)}
+#wall b{display:block;margin-top:6px;font-weight:600}
+#care{position:relative;background:#0f150b;color:#fff4d6;text-align:center;padding:28px 20px 44px;font-size:17px}
+#care a{color:#ffcb70;font-weight:700}
+</style>
+<section class="room" id="night">
+  <div class="inner">
+  <svg viewBox="-800 0 1600 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g data-d="1"><rect x="-640" y="300" width="250" height="300" rx="125" fill="#a8935f"/><rect x="-626" y="314" width="222" height="272" rx="111" fill="#46694a"/><circle cx="-500" cy="410" r="38" fill="#f8efc8"/><circle cx="-484" cy="400" r="34" fill="#46694a"/><g fill="#f8f2e0"><circle cx="-570" cy="450" r="4"/><circle cx="-450" cy="480" r="4"/><circle cx="-540" cy="370" r="3"/></g><path fill="#2f5239" d="M-626 520q100-50 222 0-20 66-111 66t-111-66Z"/></g>
+    <rect x="-800" y="730" width="1600" height="70" fill="#2f5239"/>
+    <rect x="-330" y="490" width="34" height="260" rx="10" fill="#a8935f"/><rect x="296" y="600" width="28" height="150" rx="10" fill="#a8935f"/>
+    <rect x="-300" y="650" width="600" height="74" fill="#8b784a"/><rect x="-300" y="610" width="600" height="56" rx="14" fill="#f8f2e0"/>
+    <rect x="-286" y="556" width="170" height="66" rx="30" fill="#f8f2e0"/><path fill="#e6d9b6" d="M-286 594q80 30 170 0 0 28-30 28h-110q-30 0-30-28Z"/>
+    <path fill="#6f9169" d="M-130 600q60-44 150-24 140-34 284 20v104H-130Z"/><path fill="#a9c09c" d="M-130 600q30-22 70-28v128h-70Z"/><path fill="none" stroke="#86a57e" stroke-width="5" d="M0 580q24 60 0 118M110 572q24 60 0 126M220 580q20 50 0 118"/>
+    <rect x="410" y="620" width="150" height="116" fill="#a8935f"/><rect x="396" y="608" width="178" height="16" rx="5" fill="#c6b27c"/><circle cx="485" cy="678" r="7" fill="#f0cf74"/><circle cx="485" cy="530" r="100" fill="#28452f"/><path fill="#f0cf74" d="M456 490h58l26 70H430Z"/><path fill="#f8f2e0" d="M479 560h12v48h-12Z"/>
+  <g style="pointer-events:none"><radialGradient id="g6" href="#g" cx="0" cy="560" r="620"/><rect x="-800" width="1600" height="800" fill="url(#g6)" opacity="0.72"/></g><g style="pointer-events:none"><path fill="none" stroke="#a8935f" stroke-width="3" d="M-330 484Q-180 590 -20 500Q140 566 330 480"/><circle class="flick" cx="-300" cy="500" r="38" fill="url(#gl)" style="pointer-events:none"/><circle cx="-300" cy="500" r="6" fill="#ffdc94"/><circle class="flick" cx="-240" cy="524" r="38" fill="url(#gl)" style="pointer-events:none"/><circle cx="-240" cy="524" r="6" fill="#ffdc94"/><circle class="flick" cx="-180" cy="536" r="38" fill="url(#gl)" style="pointer-events:none"/><circle cx="-180" cy="536" r="6" fill="#ffdc94"/><circle class="flick" cx="-120" cy="528" r="38" fill="url(#gl)" style="pointer-events:none"/><circle cx="-120" cy="528" r="6" fill="#ffdc94"/><circle class="flick" cx="-60" cy="506" r="38" fill="url(#gl)" style="pointer-events:none"/><circle cx="-60" cy="506" r="6" fill="#ffdc94"/><circle class="flick" cx="0" cy="500" r="38" fill="url(#gl)" style="pointer-events:none"/><circle cx="0" cy="500" r="6" fill="#ffdc94"/><circle class="flick" cx="60" cy="520" r="38" fill="url(#gl)" style="pointer-events:none"/><circle cx="60" cy="520" r="6" fill="#ffdc94"/><circle class="flick" cx="120" cy="532" r="38" fill="url(#gl)" style="pointer-events:none"/><circle cx="120" cy="532" r="6" fill="#ffdc94"/><circle class="flick" cx="180" cy="526" r="38" fill="url(#gl)" style="pointer-events:none"/><circle cx="180" cy="526" r="6" fill="#ffdc94"/><circle class="flick" cx="240" cy="508" r="38" fill="url(#gl)" style="pointer-events:none"/><circle cx="240" cy="508" r="6" fill="#ffdc94"/><circle class="flick" cx="300" cy="492" r="38" fill="url(#gl)" style="pointer-events:none"/><circle cx="300" cy="492" r="6" fill="#ffdc94"/><circle class="flick" cx="485" cy="525" r="190" fill="url(#gl)" style="pointer-events:none"/><path fill="#f0b64f" d="M456 490h58l26 70H430Z"/></g></svg>
+  <div class="say"><h2 data-t="nigH">คืนนี้นอนให้สบายนะ</h2>
+    <div id="ground"><p id="gText" aria-live="polite"></p><button id="gNext"></button></div>
+    <p id="bye"></p><ul id="wall"></ul><button id="homeBtn" data-t="toHome"></button></div>
+</div>
+</section>
+<footer id="care"><span data-t="care"></span> <a href="tel:1323">1323</a><br><span data-t="care2"></span></footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+
+  // ภาพบนใบเซียมซี
+  const hill = '<path fill="#a9c09c" d="M0 190q70-50 150-14t150-20v104H0Z"/>';
+  const arts = {
+    leaf: '<path fill="#e6d9b6" d="M112 176h76l-10 60h-56Z"/><path fill="none" stroke="#46694a" stroke-width="6" d="M150 178V84"/><path fill="#577a55" d="M150 150q-64-4-68-60 62 4 68 60Z"/><path fill="#6f9169" d="M150 126q6-62 66-62 0 58-66 62Z"/>',
+    cup: '<path fill="none" stroke="#e6d9b6" stroke-width="11" d="M194 150q40-4 34 20t-46 22"/><path fill="#f8f2e0" d="M92 130h112q0 86-44 86h-24q-44 0-44-86Z"/><ellipse cx="148" cy="130" rx="56" ry="11" fill="#6f9169"/><path fill="none" stroke="#f8f2e0" stroke-width="7" stroke-linecap="round" d="M132 108q-14-18 0-34M164 108q-14-18 0-34"/><rect x="60" y="216" width="180" height="10" rx="5" fill="#a8935f"/>',
+    window: '<rect x="86" y="52" width="128" height="168" rx="64" fill="#a8935f"/><rect x="96" y="62" width="108" height="148" rx="54" fill="#f8efc8"/><circle cx="168" cy="112" r="18" fill="#f0cf74"/><path fill="#6f9169" d="M96 170q54-34 108 0v40H96Z"/><path stroke="#a8935f" stroke-width="7" d="M150 62v148M96 140h108"/>',
+    lamp: '<circle cx="150" cy="122" r="86" fill="#f8efc8"/><path fill="#f0cf74" d="M122 74h56l32 82H90Z"/><path fill="#2f5239" d="M144 156h12v56h28v10h-68v-10h28Z"/>',
+    moon: '<rect width="300" height="260" fill="#2f5239"/><circle cx="150" cy="120" r="58" fill="#f8efc8"/><circle cx="174" cy="106" r="52" fill="#2f5239"/><g fill="#f8f2e0"><circle cx="70" cy="110" r="4"/><circle cx="214" cy="150" r="4"/><circle cx="196" cy="76" r="3"/></g><path fill="#46694a" d="M0 214q80-40 160-10t140-10v66H0Z"/>',
+    rain: '<path fill="#f8f2e0" d="M92 128q-34-2-30-32 6-26 36-22 14-34 52-28 32 6 36 34 40-4 42 26 0 22-26 22Z"/><path stroke="#577a55" stroke-width="6" stroke-linecap="round" d="M96 150l-8 24M134 150l-8 24M172 150l-8 24M208 150l-8 24"/><path fill="#46694a" d="M150 238q-34-4-36-32 32 2 36 32 4-34 36-36 0 32-36 36Z"/>',
+    door: '<path fill="#2f5239" d="M96 230V122a54 54 0 0 1 108 0V230Z"/><path fill="#f8efc8" d="M106 230V124a44 44 0 0 1 88 0V230Z"/><path fill="#6f9169" d="M106 230V124q0-30 28-41v163Z"/><circle cx="124" cy="172" r="4" fill="#f0cf74"/><path fill="#e6d9b6" d="M134 230h60l26 30H120Z"/>'
+  };
+  const art = k => `<svg viewBox="0 0 300 260" aria-hidden="true">${hill}${arts[k]}</svg>`;
+
+
+  // ใบเซียมซี 28 ใบ: [ภาพ, ชื่อ, ข้อความ, สิ่งเล็ก ๆ ที่ลองทำ]
+  const cards = [
+    ["leaf","ใบอ่อน","สิ่งที่เพิ่งเริ่มยังดูเล็ก แต่มันกำลังโตในจังหวะของมันเอง ไม่ต้องดึงให้สูงเร็วขึ้น","รดน้ำต้นไม้สักต้น หรือดื่มน้ำเองสักแก้ว"],
+    ["cup","ชาอุ่น","วันนี้ไม่ต้องเก่งก็ได้ แค่อ่อนโยนกับตัวเองเหมือนที่ทำกับเพื่อนรัก","ชงเครื่องดื่มอุ่น ๆ แล้วนั่งดื่มโดยไม่จับมือถือ"],
+    ["window","หน้าต่างบานเดิม","มุมเดิมที่เคยมองอาจมีแสงใหม่เข้ามา ลองขยับที่นั่งนิดเดียวก็เห็นต่างไป","เปิดหน้าต่างรับลมหนึ่งนาที"],
+    ["lamp","โคมดวงเล็ก","ไม่จำเป็นต้องเห็นทั้งเส้นทาง แสงที่พอให้เห็นก้าวถัดไปก็พาเรากลับบ้านได้","เลือกทำเรื่องเดียวที่เล็กที่สุดก่อน"],
+    ["moon","พระจันทร์เสี้ยว","แม้ในวันที่เหลือแรงแค่เสี้ยวเดียว เธอก็ยังเป็นพระจันทร์ดวงเดิม","เข้านอนเร็วขึ้นสิบห้านาที"],
+    ["rain","ฝนหลังบ้าน","น้ำตาก็เหมือนฝน ตกได้และหยุดได้ ไม่ต้องรีบเช็ดให้ใครเห็นว่าไหว","ฟังเพลงที่เข้าใจความรู้สึกตอนนี้"],
+    ["door","ประตูแง้มอยู่","บางเรื่องยังไม่ต้องตัดสินใจวันนี้ ปล่อยประตูแง้มไว้ก่อนก็ได้","จดเรื่องที่ค้างใจลงกระดาษ แล้วพับเก็บ"],
+    ["leaf","รากใต้ดิน","ช่วงที่ดูเหมือนไม่มีอะไรเกิดขึ้น อาจเป็นช่วงที่รากกำลังลึกลง","นึกถึงสิ่งหนึ่งที่ทำได้ดีกว่าปีก่อน"],
+    ["cup","แก้วที่ว่าง","รินให้คนอื่นมามากแล้ว ถึงเวลาเติมให้แก้วของตัวเองบ้าง","ปฏิเสธเรื่องหนึ่งที่ไม่จำเป็นอย่างสุภาพ"],
+    ["window","แดดบ่าย","ความสุขบางอย่างไม่ส่งเสียงดัง มันแค่ทอดตัวลงบนพื้นห้องให้เราสังเกต","หาแดดหรือแสงอุ่น ๆ แล้วยืนอยู่ตรงนั้นครู่หนึ่ง"],
+    ["lamp","ไฟที่เปิดรอ","มีคนคิดถึงเธออยู่ แม้เขาอาจไม่ได้พูดออกมา","ส่งข้อความสั้น ๆ หาคนที่คิดถึง"],
+    ["moon","คืนที่เงียบ","ความเงียบไม่ได้แปลว่าโดดเดี่ยวเสมอไป บางคืนมันคือพื้นที่ให้ใจได้พัก","ปิดเสียงแจ้งเตือนสักหนึ่งชั่วโมง"],
+    ["rain","ดินชุ่มน้ำ","สิ่งที่ผ่านมาหนักหนา แต่มันไม่ได้ผ่านไปเปล่า ๆ","ขอบคุณตัวเองที่ผ่านมาถึงตรงนี้"],
+    ["door","ธรณีประตู","ความกลัวก่อนก้าวข้ามเป็นเรื่องธรรมดา กลัวอยู่ก็ก้าวได้","ลองทำสิ่งที่ผัดไว้แค่ห้านาที"],
+    ["leaf","ใบที่ร่วง","ปล่อยบางอย่างไปไม่ได้แปลว่าแพ้ ต้นไม้ก็ผลัดใบเพื่ออยู่ต่อ","ทิ้งหรือส่งต่อของที่ไม่ได้ใช้หนึ่งชิ้น"],
+    ["cup","น้ำยังไม่เดือด","บางคำตอบต้องใช้เวลา การรอไม่ใช่การหยุดอยู่กับที่","พักจากเรื่องที่คิดวน แล้วออกไปเดินสั้น ๆ"],
+    ["window","ม่านปลิว","เปลี่ยนใจได้ เปลี่ยนแผนได้ ลมเปลี่ยนทิศ บ้านก็ยังเป็นบ้าน","ตัดงานหนึ่งอย่างออกจากรายการวันนี้"],
+    ["lamp","แสงบนโต๊ะ","งานที่ทำด้วยใจ แม้ไม่มีใครเห็น ก็ยังส่องสว่างตรงที่มันอยู่","ชมงานของตัวเองออกมาหนึ่งประโยค"],
+    ["moon","ข้างขึ้น","แรงใจกำลังค่อย ๆ กลับมา ทีละนิดก็นับว่ากลับมา","จดเรื่องดีของวันนี้หนึ่งเรื่อง"],
+    ["rain","ใต้ชายคา","ขอความช่วยเหลือได้ การหลบฝนไม่ได้ทำให้ใครอ่อนแอ","เล่าเรื่องหนึ่งให้คนที่ไว้ใจฟัง"],
+    ["door","กลับบ้าน","ไม่ว่าวันนี้จะเดินไปไกลแค่ไหน เธอกลับมาหาตัวเองได้เสมอ","วางมือบนอก แล้วหายใจลึก ๆ สามครั้ง"],
+    ["leaf","สวนเล็ก ๆ","ไม่ต้องดูแลทุกอย่างพร้อมกัน เลือกแปลงเดียวแล้วดูแลให้ดีก็พอ","จัดมุมเล็ก ๆ บนโต๊ะให้โล่ง"],
+    ["cup","ถ้วยร้าว","รอยร้าวเล่าว่าเคยผ่านอะไรมา และยังรินชาได้เหมือนเดิม","ให้อภัยตัวเองหนึ่งเรื่อง"],
+    ["window","ฟ้าหลังเมฆ","เมฆบังฟ้าได้ แต่ไม่เคยทำให้ฟ้าหายไป","เงยหน้ามองฟ้าสักครู่"],
+    ["lamp","หรี่ไฟลง","ไม่ต้องสว่างเต็มที่ตลอดเวลา หรี่ลงบ้างเพื่อให้ส่องได้นาน","หยุดงานตรงเวลาสักวัน"],
+    ["moon","ฝันครึ่งตื่น","ความฝันที่เก็บไว้นานยังเป็นของเธออยู่ หยิบมาดูได้เมื่อพร้อม","เขียนสิ่งที่เคยอยากทำหนึ่งอย่าง"],
+    ["rain","ฟ้าใสกว่าเดิม","พรุ่งนี้ไม่ต้องดีกว่าทั้งหมด แค่เบากว่าวันนี้นิดเดียวก็พอ","ฟังเสียงรอบตัวเงียบ ๆ หนึ่งนาที"],
+    ["door","กุญแจในกระเป๋า","สิ่งที่ตามหาอาจอยู่กับเธอมาตลอด ลองเชื่อมือของตัวเองดู","ทำตามความรู้สึกแรกกับเรื่องเล็ก ๆ หนึ่งเรื่อง"]
+  ];
+
+  // ฉบับภาษาอังกฤษ เรียงลำดับตรงกับใบภาษาไทย
+  const cardsEn = [
+    ["New leaf","What you've just begun looks small, but it's growing at its own pace. No need to pull it taller.","Water a plant, or pour yourself a glass of water."],
+    ["Warm tea","You don't have to be good at anything today. Be as gentle with yourself as you'd be with a dear friend.","Make a warm drink and sip it without your phone."],
+    ["The same window","A view you know by heart can still catch new light. Shift your seat a little and see.","Open a window and feel the air for one minute."],
+    ["A small lamp","You don't need to see the whole road. Enough light for the next step will still get you home.","Pick the smallest thing and do only that."],
+    ["Crescent moon","Even on days when only a sliver of you is lit, you are still the whole moon.","Go to bed fifteen minutes earlier."],
+    ["Rain out back","Tears are like rain. They can fall and they can stop. You don't have to hurry to look fine.","Play a song that understands how you feel."],
+    ["Door ajar","Some things don't need deciding today. You can leave the door open a crack.","Write down what's on your mind, then fold the paper."],
+    ["Roots below","When nothing seems to be happening, roots may be going deeper.","Think of one thing you do better than last year."],
+    ["Empty cup","You've poured for others for a long time. Now let something fill your own cup.","Kindly say no to one thing you don't need to do."],
+    ["Afternoon light","Some happiness makes no sound. It just lies across the floor, waiting to be noticed.","Find sunlight or a warm lamp and stand in it a while."],
+    ["The light left on","Someone is thinking of you, even if they haven't said so.","Send a short message to someone you miss."],
+    ["A quiet night","Silence isn't always loneliness. Some nights it's simply room for you to rest.","Mute your notifications for an hour."],
+    ["Soaked earth","What you came through was heavy, and it did not pass for nothing.","Thank yourself for getting this far."],
+    ["The threshold","Fear before a step is ordinary. You can be afraid and still step.","Give something you've put off just five minutes."],
+    ["Falling leaf","Letting go isn't losing. Trees drop their leaves so they can carry on.","Pass on or throw away one thing you don't use."],
+    ["Not boiling yet","Some answers take time. Waiting is not the same as standing still.","Leave the looping thought and take a short walk."],
+    ["Moving curtain","You can change your mind and your plans. The wind turns, and home is still home.","Take one task off today's list."],
+    ["Light on the desk","Work done with care still shines where it is, even if no one is looking.","Say one kind sentence about your own work."],
+    ["Waxing moon","Your strength is returning bit by bit, and a bit still counts.","Write down one good thing from today."],
+    ["Under the eaves","It's all right to ask for help. Sheltering from rain makes no one weak.","Tell someone you trust about one thing."],
+    ["Coming home","However far you walked today, you can always come back to yourself.","Hand on your chest, take three slow breaths."],
+    ["Small garden","You don't have to tend everything at once. One small bed, cared for well, is enough.","Clear one small corner of your desk."],
+    ["Cracked cup","The crack says you've been through something, and you can still hold tea.","Forgive yourself for one thing."],
+    ["Sky behind clouds","Clouds can cover the sky. They have never made it disappear.","Look up at the sky for a moment."],
+    ["Dim the light","You don't have to shine at full strength. Dim a little and you'll last longer.","Finish work on time for one day."],
+    ["Half-awake dream","A dream you put away long ago is still yours. Take it out when you're ready.","Write down one thing you once wanted to do."],
+    ["Clearer sky","Tomorrow doesn't have to be better in every way. A little lighter is enough.","Listen quietly to the sounds around you for a minute."],
+    ["Key in your pocket","What you're looking for may have been with you all along. Try trusting your own hands.","Follow your first feeling on one small thing."]
+  ];
+
+  // ข้อความทั้งหมดของเว็บ สองภาษา
+  const T = {
+    th: { h1:"บ้านเซียมซีฮีลใจ", hi:"กลับมาแล้วเหรอ เลื่อนลงช้า ๆ แล้วเดินเข้ามาข้างใน", now:"ใจไม่สงบ พาไปหายใจก่อน", skip:"ไปห้องเซียมซีเลย",
+      on:"เปิดเพลง", off:"ปิดเพลง", other:"English",
+      next:"เสร็จแล้ว เลื่อนลงไปห้องต่อไป", toHome:"กลับไปหน้าแรก", down:"เลื่อนลงไปห้องถัดไป",
+      hallH:"ถอดรองเท้าไว้ตรงนี้", hallP:"แตะรองเท้าทีละข้าง วางเรื่องที่แบกมาทั้งวันไว้ข้างกัน", shoe:"ถอดรองเท้า", hall1:"อีกข้างหนึ่ง ไม่ต้องรีบ", hall2:"วางฝ่าเท้าลงบนพื้น รู้สึกไหมว่าพื้นรับน้ำหนักเราไว้แล้ว",
+      livH:"หายใจไปกับแสงโคม", livP:"แสงขยาย หายใจเข้า แสงหรี่ หายใจออกยาว ๆ ถ้าอึดอัดให้กลับมาหายใจตามปกติ", start:"เริ่มหายใจ", stop:"พอแค่นี้ก่อน", again:"หายใจอีกรอบ", inn:"หายใจเข้า", out:"ค่อย ๆ หายใจออก", round:n=>`รอบที่ ${n} จาก 5`, done:"ลองปล่อยไหล่ลง คลายกราม แล้วสังเกตว่าตอนนี้ตัวเป็นอย่างไร",
+      kitH:"รินชาให้ตัวเอง", kitP:"วันนี้ใจเป็นอย่างไร", pour:"กดค้างไว้เพื่อรินชา", more:"กดค้างเพื่อรินต่อ", fresh:"รินแก้วใหม่", tea0:"ฟังเสียงน้ำ มองน้ำค่อย ๆ ขึ้นถึงเส้นประ", low:"แก้วเล็ก ๆ ก็อุ่นได้ จะรินต่อหรือพอแค่นี้ก็ได้", ok:"กำลังดี ลองนึกถึงไออุ่นที่ฝ่ามือทั้งสองข้าง", over:"ล้นนิดหน่อย ไม่เป็นไรเลย เช็ดแล้วก็ยังเป็นชาแก้วเดิม",
+      batH:"ล้างวันนี้ออกไป", batP:"แต่ละฟองคือความคิดที่วนอยู่ มองเห็นมัน แล้วแตะให้มันลอยผ่านไป", tap:"เปิดน้ำอุ่น", fill:"น้ำกำลังอุ่น ลองคลายไหล่ลง", pop:"แตะฟองทีละลูก", popd:n=>`เหลืออีก ${n} ฟอง ไม่ต้องรีบ`, clean:"ความคิดเป็นแค่ความคิด มาได้และไปได้ มีเรื่องอื่นอีกไหม เขียนใส่ฟองได้", gone:"เห็นแล้ว และปล่อยแล้ว", ph:"เรื่องที่กังวลอยู่", blow:"เป่าฟอง",
+      worries:["งานค้าง","คำพูดแรง ๆ","เรื่องเมื่อวาน","กลัวพลาด","ถ้าเกิดว่า…","ต้องดีพอ"],
+      toG:"ไปรดน้ำต้นไม้", shake:"เขย่าเบา ๆ", ask:"จับกระบอกแล้วลากซ้ายขวาช้า ๆ หรือกดปุ่มทีละครั้ง จนไม้หล่นลงพื้น", keep:"อีกนิด ไม้กำลังเลื่อนขึ้นมา", fell:"ไม้หล่นลงพื้นแล้ว แตะหยิบขึ้นมาได้เลย", take:"หยิบไม้ขึ้นมา",
+      kits:["เติมน้ำใส่กา","น้ำกำลังไหล…","จุดเตา","รอน้ำเดือด…","ใส่ใบชา","ใบชากำลังคลี่…"], kitm:["เริ่มจากเติมน้ำใส่กา","ฟังเสียงน้ำไหลลงกา","กาพร้อมแล้ว จุดเตาได้เลย","ระหว่างรอ ลองคลายมือ คลายไหล่","น้ำเดือดแล้ว ใส่ใบชาได้","สูดหายใจลึก ๆ นึกถึงกลิ่นชา"],
+      garH:"รดน้ำต้นไม้ของคุณ", garP:"รับเซียมซีหนึ่งใบ รดน้ำได้หนึ่งครั้ง รดครบ 3 วันต้นไม้จะออกดอก วันไหนไม่ได้มา ต้นไม้ก็รอได้", water:"รดน้ำ", gNo:"เขย่าเซียมซีของวันนี้ก่อน แล้วค่อยกลับมารดน้ำ", gGo:"ไปเขย่าเซียมซี", gCan:n=>n%3===0&&n?"ดอกเดิมจะย้ายไปอยู่บนราวระเบียง แล้วเริ่มปลูกต้นใหม่กัน":"วันนี้รดน้ำได้หนึ่งครั้ง แตะบัวรดน้ำได้เลย",
+      grow:["","วันที่ 1 จาก 3 ต้นอ่อนโผล่ขึ้นมาแล้ว พรุ่งนี้มารดน้ำอีกนะ","วันที่ 2 จาก 3 ใบใหม่แตกออกมาแล้ว อีกวันเดียวจะออกดอก","ครบ 3 วันแล้ว ต้นไม้ออกดอกแล้ว ขอบคุณที่กลับมาดูแลกัน"], late:"ถ้าวันไหนไม่ได้มา ต้นไม้จะรอ ไม่เหี่ยว",
+      siaH:"ห้องที่เงียบที่สุดในบ้าน", asked:"วันนี้ได้ใบแล้ว กลับมาเขย่าใหม่ได้พรุ่งนี้", draw:"เขย่าเซียมซี", read:"อ่านใบของวันนี้",
+      waitH:"ใบของวันนี้ยังรออยู่", waitP:"เขย่าเซียมซีก่อน แล้วข้อความจะมาอยู่ตรงนี้", back:"กลับไปเขย่าเซียมซี", num:(n,d)=>`ใบที่ ${n} วันที่ ${d}`, act:"วันนี้ลองทำ", copy:"คัดลอกข้อความ", copied:"คัดลอกแล้ว", fail:"คัดลอกไม่ได้ ลองแคปหน้าจอแทนนะ",
+      nigH:"คืนนี้นอนให้สบายนะ", g:["ถ้าหัวยังไม่หยุดคิด ลองพาใจกลับมาที่ห้องที่คุณอยู่จริง ๆ ตอนนี้","สิ่งที่มองเห็น","สิ่งที่สัมผัสได้","เสียงที่ได้ยิน","กลิ่นที่รู้สึกได้","รสในปาก","คุณอยู่ตรงนี้ ในห้องนี้ ในตอนนี้"], gb:["เริ่มสำรวจห้อง","เจอแล้ว ไปต่อ","ทำอีกครั้ง"],
+      bye1:"ใบที่ได้รับแขวนอยู่บนผนังนี้ พรุ่งนี้ประตูบ้านก็ยังเปิดรอ", bye0:"ผนังนี้เว้นไว้แขวนใบที่คุณได้รับ พรุ่งนี้ประตูบ้านก็ยังเปิดรอ",
+      care:"บ้านนี้ช่วยให้ใจได้พัก แต่แทนการดูแลจากผู้เชี่ยวชาญไม่ได้ ถ้าความกังวลรบกวนชีวิตบ่อย ๆ หรือใจหนักเกินรับไหว โทรสายด่วนสุขภาพจิต (ประเทศไทย)", care2:"ข้อความเซียมซีเขียนไว้ให้กำลังใจ ไม่ใช่คำทำนาย",
+      moods:{"เหนื่อย":"งั้นวันนี้เดินช้า ๆ ก็ได้ ห้องถัดไปไม่หนีไปไหน","กังวล":"อยู่ตรงนี้ก่อน ตอนนี้มีแค่ชาแก้วเดียวที่ต้องดูแล","เหงา":"บ้านนี้เปิดไฟรอไว้แล้ว นั่งด้วยกันตรงนี้ก่อน","สับสน":"ยังไม่ต้องมีคำตอบก็ได้ แค่เดินต่อทีละห้อง","สงบดี":"ดีใจด้วยนะ เก็บความรู้สึกนี้ใส่กระเป๋าไว้"} },
+    en: { h1:"The Healing Siamsi House", hi:"You're back. Scroll slowly and come inside.", now:"I'm anxious, help me breathe", skip:"Go to the siamsi room",
+      on:"Music on", off:"Music off", other:"ไทย",
+      next:"Done. Scroll to the next room", toHome:"Back to the front door", down:"Go to the next room",
+      hallH:"Leave your shoes here", hallP:"Tap each shoe. Set down what you carried all day beside them.", shoe:"Take off shoe", hall1:"Now the other one. No hurry.", hall2:"Rest your feet on the floor. Can you feel it holding you up?",
+      livH:"Breathe with the lamp", livP:"As the light grows, breathe in. As it dims, breathe out slowly. If it feels uncomfortable, go back to your normal breath.", start:"Start breathing", stop:"That's enough for now", again:"Breathe again", inn:"Breathe in", out:"Breathe out slowly", round:n=>`Breath ${n} of 5`, done:"Let your shoulders drop, unclench your jaw, and notice how your body feels now.",
+      kitH:"Pour yourself some tea", kitP:"How are you feeling today?", pour:"Press and hold to pour", more:"Hold to pour more", fresh:"Pour a fresh cup", tea0:"Listen to the water. Watch it rise to the dotted line.", low:"A small cup is still warm. Pour more, or stop here.", ok:"Just right. Imagine the warmth against both palms.", over:"A little spilled, and that's fine. It's still your cup of tea.",
+      batH:"Wash the day away", batP:"Each bubble is a thought going round. Notice it, then tap to let it drift off.", tap:"Run a warm bath", fill:"The water is warming. Let your shoulders soften.", pop:"Tap the bubbles one by one", popd:n=>`${n} left. No hurry.`, clean:"Thoughts are only thoughts. They come and they go. Is there another? Write it in a bubble.", gone:"Seen, and let go.", ph:"On my mind", blow:"Blow bubble",
+      worries:["Deadlines","Harsh words","Yesterday","Mistakes","What if…","Being enough"],
+      toG:"Water your plant", shake:"Shake gently", ask:"Hold the cylinder and drag slowly left and right, or tap the button, until a stick falls.", keep:"A little more. The stick is rising.", fell:"The stick has fallen. Tap to pick it up.", take:"Pick up the stick",
+      kits:["Fill the kettle","Water running…","Light the stove","Coming to the boil…","Add tea leaves","Leaves opening…"], kitm:["Start by filling the kettle.","Listen to the water run in.","The kettle is ready. Light the stove.","While you wait, loosen your hands and shoulders.","It's boiling. Add the tea leaves.","Take a slow breath and imagine the scent."],
+      garH:"Water your plant", garP:"Each daily slip gives you one watering. After 3 days of water, it blooms. If you miss a day, it waits.", water:"Water it", gNo:"Shake today's siamsi first, then come back to water.", gGo:"Go to the siamsi", gCan:n=>n%3===0&&n?"Your flower will move to the railing, and we'll start a new plant.":"You have one watering today. Tap the can.",
+      grow:["","Day 1 of 3. A sprout has appeared. Water it again tomorrow.","Day 2 of 3. New leaves are open. One more day until it blooms.","3 days done, and it's in bloom. Thank you for coming back to look after it."], late:"If you miss a day, the plant will wait. It won't wilt.",
+      siaH:"The quietest room", asked:"You have today's slip. Come back and shake again tomorrow.", draw:"Shake the siamsi", read:"Read today's slip",
+      waitH:"Today's slip is waiting", waitP:"Shake the siamsi first and your message will appear here.", back:"Back to the siamsi", num:(n,d)=>`Slip ${n}, ${d}`, act:"Try this today", copy:"Copy message", copied:"Copied", fail:"Couldn't copy. Try a screenshot instead.",
+      nigH:"Sleep well tonight", g:["If your mind is still racing, bring it back to the real room you're in right now.","things you can see","things you can feel","sounds you can hear","things you can smell","thing you can taste","You are here, in this room, right now."], gb:["Look around the room","Found them, next","Do it again"],
+      bye1:"Your slips hang on this wall. The door will be open again tomorrow.", bye0:"This wall is saved for your slips. The door will be open again tomorrow.",
+      care:"This house offers a rest, not professional care. If worry often gets in the way of your life, or things feel too heavy, talk to someone you trust or a health professional. In Thailand, call the Mental Health Hotline", care2:"The slips are written as encouragement, not predictions.",
+      moods:{"Tired":"Then walk slowly today. The next room isn't going anywhere.","Anxious":"Stay here a moment. Right now there is only one cup of tea to look after.","Lonely":"The light was already on for you. Sit here a while.","Confused":"You don't need an answer yet. Just go one room at a time.","Calm":"I'm glad. Tuck this feeling into your pocket."} }
+  };
+
+  // ข้อความยาวของแต่ละใบ: [ไทย, อังกฤษ, คำถามชวนคิด ไทย, อังกฤษ] เรียงตรงกับ cards
+  const more = [
+    ["เวลาเพิ่งเริ่มอะไรใหม่ เรามักเผลอเอาวันแรกของตัวเองไปเทียบกับวันที่ร้อยของคนอื่น แต่ใบอ่อนไม่เคยขอโทษที่ตัวเองยังเล็ก มันแค่รับแดดเท่าที่รับไหว วันนี้ทำได้เท่าไรก็นับเท่านั้น แล้วพรุ่งนี้ค่อยโตต่อ","When something is new, it's easy to hold your first day up against someone else's hundredth. A new leaf never apologises for being small. It takes in the light it can. Whatever you manage today counts, and tomorrow you can grow a little more.","มีอะไรในตัวเธอที่กำลังเริ่มงอกอยู่บ้าง","What in you is just beginning to grow?"],
+    ["ถ้าเพื่อนเดินมาบอกว่าเหนื่อย เธอคงไม่ถามว่าทำไมไม่เก่งกว่านี้ เธอคงหาที่นั่งให้ แล้วรินอะไรอุ่น ๆ ให้ดื่ม ลองเก็บความใจดีแบบนั้นไว้ให้ตัวเองสักแก้ว เรื่องที่ต้องทำยังรออยู่ตรงนั้นได้อีกสักครู่","If a friend told you they were tired, you wouldn't ask why they weren't stronger. You'd find them a seat and pour something warm. Save a cup of that kindness for yourself. The things that need doing can wait there a little longer.","ถ้าวันนี้เธอเป็นเพื่อนของตัวเอง จะพูดว่าอะไร","If you were your own friend today, what would you say?"],
+    ["บางครั้งเราไม่ได้ติดอยู่กับปัญหา แต่ติดอยู่กับมุมที่ใช้มองมัน ลองถอยออกมาครึ่งก้าว หรือพักสายตาไปทางอื่นก่อน ไม่ต้องรีบหาข้อดีให้เจอ แค่รู้ว่ายังมีมุมอื่นอยู่ ใจก็มีที่ว่างขึ้นแล้ว","Sometimes we aren't stuck on the problem but on the angle we see it from. Take half a step back, or rest your eyes somewhere else. You don't have to find a bright side. Knowing there are other angles already makes a little room.","ถ้ามองเรื่องนี้จากอีกเก้าอี้หนึ่ง จะเห็นอะไรต่างไป","From another chair, what would look different?"],
+    ["ความกังวลชอบให้เราคิดไปถึงปลายทางตั้งแต่ยังไม่ออกเดิน แต่โคมดวงเล็กทำหน้าที่ของมันแค่ส่องตรงหน้า พอเราก้าวไป แสงก็ตามไปด้วย ไม่ต้องรู้คำตอบของเดือนหน้าในคืนนี้ แค่รู้ว่าก้าวถัดไปวางเท้าตรงไหนก็พอ","Worry wants us at the end of the road before we've set out. A small lamp only lights what is in front of it, and when you step, the light comes too. You don't need next month's answers tonight. Knowing where to put your foot next is enough.","ก้าวถัดไปที่เล็กที่สุดคืออะไร","What is the very smallest next step?"],
+    ["ไม่มีใครเต็มดวงได้ทุกคืน และไม่มีใครควรต้องเป็นอย่างนั้น วันที่เหลือแรงน้อยก็เป็นส่วนหนึ่งของจังหวะชีวิต ไม่ใช่หลักฐานว่าเธอล้มเหลว คืนนี้ส่องแสงเท่าที่มี แล้วปล่อยให้ความมืดช่วยโอบส่วนที่เหลือไว้","No one is full every night, and no one should have to be. Low days are part of the rhythm, not proof that you've failed. Shine with what you have tonight, and let the dark hold the rest for you.","วันนี้มีอะไรที่วางลงได้ เพราะแรงเหลือเท่านี้","With the strength you have, what can you put down today?"],
+    ["ความเศร้าไม่ได้มาเพื่อทำลายบ้าน บางทีมันแค่ต้องการที่ให้ไหลผ่าน เราไม่ต้องอธิบายฝนทุกหยด และไม่ต้องรีบเข้มแข็งให้ทันใคร ฟังมันตกสักพัก หลังฝนอากาศมักเบาลงเสมอ แม้จะแค่นิดเดียว","Sadness hasn't come to ruin the house. Perhaps it only needs somewhere to run. You don't have to explain every drop, or be strong on anyone's schedule. Listen to it fall for a while. The air is often a little lighter afterwards.","ถ้าความรู้สึกตอนนี้พูดได้ มันอยากบอกอะไร","If this feeling could speak, what would it say?"],
+    ["ความไม่แน่ใจอึดอัดก็จริง แต่ไม่ใช่ทุกคำถามที่ต้องตอบก่อนเข้านอน ประตูที่แง้มไว้ยังให้ลมผ่าน และยังให้เราเดินกลับมาดูใหม่ได้ ให้เวลากับข้อมูล ให้เวลากับหัวใจ แล้วค่อยเลือกในวันที่ใจนิ่งกว่านี้","Not knowing is uncomfortable, but not every question has to be answered before bed. A door left ajar still lets the air through, and you can always come back to it. Give the facts some time, give your heart some time, and choose on a calmer day.","เรื่องไหนที่จริง ๆ แล้วยังรอได้","Which decision can honestly wait?"],
+    ["เราชื่นชมดอกไม้ แต่ไม่ค่อยมีใครเห็นงานของราก ช่วงที่เธอเรียนรู้ พักฟื้น หรือแค่ประคองตัวเองให้ผ่านไป ก็เป็นงานเหมือนกัน ถึงยังไม่มีอะไรให้โชว์ ก็ไม่ได้แปลว่าไม่มีอะไรเกิดขึ้น","People admire flowers, but few notice the work of roots. Learning, recovering, or simply getting yourself through are work too. Having nothing to show yet doesn't mean nothing is happening.","ปีนี้เธอเข้าใจอะไรมากขึ้น แม้ไม่มีใครเห็น","What do you understand better this year, even if no one can see it?"],
+    ["การดูแลคนอื่นเป็นเรื่องงดงาม แต่ถ้ารินจนไม่เหลือ สุดท้ายทั้งสองแก้วก็ว่าง การขอเวลาให้ตัวเองไม่ใช่การแย่งของใคร มันคือการเดินกลับไปที่บ่อน้ำ เพื่อให้ยังมีอะไรไว้แบ่งปันในวันพรุ่งนี้","Caring for others is beautiful, but if you pour until nothing is left, both cups end up empty. Taking time for yourself isn't taking from anyone. It is a walk back to the well, so there's something to share tomorrow.","ช่วงนี้อะไรที่เติมเธอได้จริง ๆ","What truly refills you these days?"],
+    ["เราถูกสอนให้มองหาความสุขก้อนใหญ่ จนเดินผ่านชิ้นเล็กไปโดยไม่รู้ตัว กลิ่นข้าวสุก ลมที่พัดผ่าน เพลงที่ดังมาพอดี สิ่งเหล่านี้ไม่ได้แก้ทุกปัญหา แต่มันเตือนว่าวันนี้ไม่ได้มีแค่เรื่องหนัก","We are taught to look for the big happiness, and walk past the small ones. Rice just cooked, a breeze, the right song at the right time. They don't solve everything, but they remind you that today isn't made only of heavy things.","วันนี้มีแสงเล็ก ๆ ตรงไหนที่เกือบมองข้ามไป","What small light did you almost miss today?"],
+    ["เวลาเหนื่อยมาก ๆ ใจมักบอกว่าไม่มีใครสนใจ แต่ความคิดนั้นอาจเป็นเสียงของความเหนื่อย ไม่ใช่ความจริงทั้งหมด ลองนึกถึงคนหนึ่งคนที่เคยทำให้เธอรู้สึกว่ามีที่อยู่ ไม่ต้องเล่าทุกอย่าง แค่ทักไปก็พอ","When you're very tired, your mind may say no one cares. That may be the tiredness talking, not the whole truth. Think of one person who has made you feel you had a place. You don't have to tell them everything. A hello is enough.","ใครคือคนที่เธออยู่ด้วยแล้วหายใจได้เต็มปอด","With whom can you breathe easily?"],
+    ["ตอนกลางคืนเรื่องต่าง ๆ มักดูใหญ่กว่าตอนกลางวัน ถ้าความคิดเริ่มวิ่ง ลองไม่ต้องไล่จับมัน ปล่อยให้มันวิ่งผ่านหน้าต่างไปเหมือนรถไฟขบวนไกล ๆ คืนนี้ไม่ต้องแก้อะไร แค่ให้ร่างกายได้พักก็เป็นเรื่องดีมากแล้ว","Things often look larger at night than they do by day. If your thoughts start to run, you don't have to chase them. Let them pass the window like a distant train. Nothing needs fixing tonight. Letting your body rest is already a good thing.","ความคิดไหนที่ฝากไว้กับพรุ่งนี้ได้","Which thought can you leave with tomorrow?"],
+    ["เธอไม่จำเป็นต้องขอบคุณความเจ็บปวด และไม่ต้องรีบบอกว่ามันมีบทเรียน แต่ขอบคุณตัวเองได้ ที่ยังหาทางมาจนถึงวันนี้ ดินที่ชุ่มน้ำต้องใช้เวลากว่าจะแห้งพอให้เดินสบาย ค่อย ๆ ไปก็ได้","You don't have to thank the pain, or hurry to say it taught you something. But you can thank yourself for finding a way to today. Soaked ground takes time before it's easy to walk on. You can go slowly.","อะไรในตัวเธอที่พาเธอผ่านมันมาได้","What in you carried you through?"],
+    ["ความกล้าไม่ได้แปลว่าใจไม่สั่น หลายคนที่เราเห็นว่ามั่นใจก็สั่นอยู่ข้างในเหมือนกัน ถ้าก้าวใหญ่ดูน่ากลัว ก็แค่เอาปลายเท้าแตะธรณีประตูก่อน พรุ่งนี้จะถอยหรือไปต่อ เธอเลือกได้เสมอ","Courage doesn't mean your heart isn't shaking. Many people who look sure are trembling inside too. If the big step frightens you, touch the threshold with one toe. Tomorrow you can go on or step back. The choice stays yours.","ถ้ากลัวได้ครึ่งเดียว เธอจะลองทำอะไร","If you were only half as afraid, what would you try?"],
+    ["เราเก็บบางอย่างไว้เพราะเคยรักมัน ไม่ใช่เพราะมันยังเหมาะกับเรา การปล่อยมือไม่ได้ลบความหมายของวันเก่า มันแค่คืนพื้นที่ให้วันใหม่ ถ้ายังปล่อยไม่ได้ทั้งหมด คลายมือแค่นิ้วเดียวก่อนก็ได้","We keep some things because we once loved them, not because they still fit. Letting go doesn't erase what those days meant. It gives space back to new ones. If you can't let go of all of it, loosen one finger first.","อะไรที่เธอถือไว้จนเมื่อยมือแล้ว","What have you held until your hand aches?"],
+    ["ยิ่งจ้องกาน้ำ มันก็ยิ่งดูเดือดช้า บางเรื่องก็เหมือนกัน เราทำส่วนของเราแล้ว ที่เหลือเป็นงานของเวลา ระหว่างนี้เธอไม่ต้องยืนเฝ้าตลอดก็ได้ ไปทำอย่างอื่นที่ใจดีกับตัวเอง แล้วค่อยกลับมา","The more you stare at a kettle, the slower it seems to boil. Some things are like that. You've done your part, and the rest belongs to time. You don't have to stand guard. Do something kind for yourself, then come back.","ส่วนไหนที่เธอทำครบแล้ว และวางมือได้","Which part have you already done, and can now leave alone?"],
+    ["แผนที่วางไว้ไม่ใช่คำสาบาน มันคือการเดาอย่างดีที่สุดของเธอในวันนั้น วันนี้เธอรู้มากขึ้นแล้ว จะปรับก็ไม่ผิด คนที่เปลี่ยนทางเพราะฟังตัวเอง ไม่ได้หลงทาง เขาแค่เดินอย่างลืมตา","A plan isn't a vow. It was your best guess on that day. You know more now, and it's fine to adjust. Someone who changes course by listening to themselves isn't lost. They are walking with their eyes open.","แผนไหนที่ไม่เข้ากับเธอในวันนี้แล้ว","Which plan no longer fits who you are today?"],
+    ["ไม่ใช่ทุกงานที่จะมีเสียงปรบมือ แต่ความตั้งใจของเธอไม่ได้หายไปไหน มันอยู่ในรายละเอียดเล็ก ๆ ที่ทำให้วันของใครบางคนง่ายขึ้น คืนนี้ก่อนปิดโคม ลองเป็นคนแรกที่มองเห็นมันก็ได้","Not every piece of work gets applause, but your care hasn't vanished. It lives in small details that made someone's day easier. Before you switch off the lamp tonight, you could be the first to notice it.","วันนี้เธอทำอะไรอย่างตั้งใจบ้าง","What did you do with care today?"],
+    ["การฟื้นตัวไม่ได้เป็นเส้นตรง บางวันสว่างขึ้น บางวันเหมือนถอยกลับ แต่ถ้ามองย้อนไปไกลอีกหน่อย เธออาจเห็นว่ามันค่อย ๆ เปลี่ยนไปแล้ว ไม่ต้องเร่งพระจันทร์ให้เต็มดวง มันรู้ทางของมันอยู่","Getting better isn't a straight line. Some days are brighter, and some feel like going back. Look a little further behind you and you may see that something has shifted. No one needs to hurry the moon. It knows its way.","มีเรื่องไหนที่ตอนนี้หนักน้อยลงกว่าเมื่อก่อน","What feels less heavy than it used to?"],
+    ["เราเต็มใจกางร่มให้คนอื่น แต่พอถึงตาตัวเองกลับบอกว่าไม่เป็นไร การให้ใครสักคนยืนข้าง ๆ ก็เป็นของขวัญสำหรับเขาเหมือนกัน เริ่มด้วยประโยคสั้น ๆ ว่า ช่วงนี้ไม่ค่อยไหว แค่นี้ก็พอแล้ว","We gladly hold an umbrella for others, then say we're fine when it's our turn. Letting someone stand beside you can be a gift to them too. Start with one short sentence: I'm having a hard time lately. That is enough.","ใครที่เธอพอจะบอกความจริงได้สักประโยค","To whom could you tell one true sentence?"],
+    ["ทั้งวันเราเป็นอะไรให้ใครหลายคน จนบางทีลืมไปว่าก่อนหน้าที่ทั้งหมดนั้น มีเธออยู่ ลมหายใจเป็นทางกลับบ้านที่สั้นที่สุด ไม่ต้องหายใจให้ถูกวิธี แค่รู้ว่ากำลังหายใจ ก็มาถึงแล้ว","All day we are many things for many people, until we forget that before all those roles, there was you. The breath is the shortest way home. You don't have to do it correctly. Notice that you're breathing, and you've arrived.","ตอนไหนที่เธอรู้สึกเป็นตัวเองมากที่สุด","When do you feel most like yourself?"],
+    ["เวลาทุกอย่างดูรก ใจจะบอกให้จัดทั้งบ้านในวันเดียว แล้วเราก็เหนื่อยจนไม่ได้เริ่ม ลองเลือกแค่มุมเดียวที่มือเอื้อมถึง ความเป็นระเบียบเล็ก ๆ ตรงนั้นจะบอกใจว่า เรายังดูแลบางอย่างได้","When everything looks messy, the mind wants the whole house tidied in one day, and we're too tired to begin. Choose one corner within reach. That small bit of order tells you there's still something you can look after.","ถ้าดูแลได้แค่เรื่องเดียวตอนนี้ จะเลือกเรื่องไหน","If you could tend only one thing now, what would it be?"],
+    ["เรามักจำความผิดของตัวเองได้ละเอียดกว่าใคร ทั้งที่ตอนนั้นเธอก็เลือกจากสิ่งที่รู้และแรงที่มี การให้อภัยไม่ได้แปลว่าเรื่องนั้นไม่สำคัญ มันแปลว่าเธอเลิกใช้มันทำร้ายตัวเองซ้ำ แล้วหันมาดูแลสิ่งที่ยังซ่อมได้","We remember our own mistakes in finer detail than anyone else does, though we chose with what we knew and the strength we had. Forgiving doesn't mean it didn't matter. It means you stop using it to hurt yourself, and tend what can still be mended.","ถ้าคนที่เธอรักทำเรื่องเดียวกัน เธอจะบอกเขาว่าอะไร","If someone you love had done the same, what would you tell them?"],
+    ["ความรู้สึกหนัก ๆ มักทำเหมือนจะอยู่ไปตลอด แต่ลองนึกถึงครั้งก่อนที่เคยรู้สึกแบบนี้ มันก็ค่อย ๆ เคลื่อนไป เธอไม่ใช่เมฆ เธอคือฟ้าที่เมฆลอยผ่าน วันนี้เมฆจะหนาแค่ไหน ฟ้าก็ยังกว้างเท่าเดิม","Heavy feelings act as if they'll stay forever. Think of the last time you felt this way, and how it slowly moved on. You are not the cloud. You are the sky it passes through, and however thick it is today, the sky is still as wide.","ตอนนี้ในใจมีเมฆแบบไหนลอยอยู่","What kind of cloud is passing through you now?"],
+    ["ไฟที่เปิดแรงตลอดคืนย่อมหมดเร็ว การพักไม่ใช่รางวัลที่ต้องหามาให้ได้ก่อน มันเป็นส่วนหนึ่งของการส่องสว่าง บางวันแค่ครึ่งดวงก็พอให้คนข้าง ๆ เห็นทาง และพอให้เธอยังอุ่นอยู่","A light left on full all night runs out sooner. Rest isn't a prize to be earned first. It's part of how a light keeps shining. Some days half is enough for the people near you to see by, and enough to keep you warm.","เรื่องไหนที่ทำแค่พอดีก็ได้ ไม่ต้องเต็มร้อย","What could be done just well enough?"],
+    ["ฝันเก่าไม่ได้หมดอายุ มันแค่รอวันที่เธอมีที่ว่างพอ จะทำให้เป็นจริงทั้งหมดหรือแค่หยิบมาดูแล้วยิ้มก็ได้ทั้งนั้น บางฝันโตเป็นอย่างอื่นไปแล้ว และนั่นก็ไม่ใช่เรื่องน่าเสียดายเสมอไป","Old dreams don't expire. They wait for a day with enough room. You may make one real, or just take it out and smile at it. Some have grown into something else by now, and that isn't always a loss.","ตอนเด็ก ๆ เธอทำอะไรแล้วลืมเวลา","As a child, what made you lose track of time?"],
+    ["เรามักรอให้ทุกอย่างลงตัวก่อนถึงจะยอมหายใจได้เต็มที่ แต่ความเบาไม่ได้มาพร้อมกันทีเดียว มันมาเป็นช่องเล็ก ๆ ระหว่างเมฆ ถ้าวันนี้เจอช่องหนึ่ง ก็ยืนอยู่ตรงนั้นนานขึ้นอีกหน่อย","We often wait for everything to settle before we let ourselves breathe. But lightness rarely comes all at once. It comes as small gaps between clouds. If you find one today, stand in it a little longer.","อะไรที่จะทำให้พรุ่งนี้เบาขึ้นสักนิดเดียว","What would make tomorrow just a little lighter?"],
+    ["เราถามทางคนอื่นมาเยอะ จนบางทีลืมว่าตัวเองก็เคยพาตัวเองมาถึงตรงนี้ คำแนะนำดี ๆ ฟังไว้ได้ แต่คนที่อยู่กับชีวิตนี้ทุกวันคือเธอ ลองล้วงกระเป๋าดูอีกที ประสบการณ์ที่มีอาจไขประตูบานนี้ได้พอดี","We've asked so many people for directions that we may forget we brought ourselves this far. Good advice is worth hearing, but you're the one who lives this life every day. Check your pocket again. What you've been through may be the key to this door.","เรื่องนี้ จริง ๆ แล้วเธอรู้อะไรอยู่แล้ว","What do you already know about this?"]
+  ];
+
+  const thai = n => String(n).replace(/\d/g, d => "๐๑๒๓๔๕๖๗๘๙"[d]);
+  const day = () => { const t = new Date(); return [t.getFullYear(), String(t.getMonth()+1).padStart(2,"0"), String(t.getDate()).padStart(2,"0")].join("-"); };
+  const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  const calm = matchMedia("(prefers-reduced-motion:reduce)");
+  const press = (el, f) => { el.addEventListener("click", f); el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(e); } }); };
+
+  // จำใบที่ได้และภาษาไว้ในเครื่องนี้เท่านั้น
+  let lang = "th", log = [], mood = -1, shown = day(), busy = false;
+  try { if (localStorage.getItem("baan-lang") === "en") lang = "en"; } catch {}
+  try { const s = JSON.parse(localStorage.getItem("baan-siamsi")); if (Array.isArray(s)) log = s.filter(r => r && cards[r.n]); } catch {}
+  let t = T[lang];
+  const today = () => log.find(r => r.d === day());
+  const card = n => lang === "en" ? cardsEn[n] : cards[n].slice(1);
+  const nice = d => { const [y,m,x] = d.split("-").map(Number); return new Date(y, m-1, x).toLocaleDateString(lang === "en" ? "en-GB" : "th-TH", {day:"numeric", month:"short"}); };
+
+  // ===== ดนตรีคลอ สร้างสดในเบราว์เซอร์ =====
+  let ac, out, fx, wet, noise, on = false, timer, next = 0, bar = 0, tune = 3;
+  const hz = m => 440 * 2 ** ((m - 69) / 12);
+  const chords = [[41,57,60,64],[38,57,60,65],[46,58,62,65],[36,55,60,64]], scale = [65,67,69,72,74,77,79];
+  function setup() {
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    out = ac.createGain(); out.gain.value = 0; out.connect(ac.destination);
+    fx = ac.createGain(); fx.gain.value = 1.5; fx.connect(ac.destination);
+    noise = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
+    const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const imp = ac.createBuffer(2, ac.sampleRate * 3, ac.sampleRate);
+    for (let c = 0; c < 2; c++) { const b = imp.getChannelData(c); for (let i = 0; i < b.length; i++) b[i] = (Math.random() * 2 - 1) * (1 - i / b.length) ** 3; }
+    const rev = ac.createConvolver(); rev.buffer = imp; wet = ac.createGain(); wet.gain.value = .5; wet.connect(rev); rev.connect(out);
+    const w = ac.createBufferSource(), wl = ac.createBiquadFilter(), wg = ac.createGain(); w.buffer = noise; w.loop = true; wl.frequency.value = 650; wg.gain.value = .012; w.connect(wl); wl.connect(wg); wg.connect(out); w.start(); // เสียงลำธารเบา ๆ
+  }
+  function note(f, at, len, vol, type = "sine", soft = .02, bus = out) {
+    const o = ac.createOscillator(), g = ac.createGain(), l = ac.createBiquadFilter();
+    o.type = type; o.frequency.value = f; l.frequency.value = type === "triangle" ? 520 : 2200;
+    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(vol, at + soft); g.gain.exponentialRampToValueAtTime(.0004, at + len);
+    o.connect(l); l.connect(g); g.connect(bus); if (bus === out) g.connect(wet); o.start(at); o.stop(at + len + .05);
+  }
+  function plan() {
+    while (next < ac.currentTime + 1.5) {
+      const c = chords[bar++ % 4];
+      c.forEach((m, i) => note(hz(m), next, 9, i ? .05 : .09, "triangle", 2.4));
+      for (let i = 0; i < 5; i++) if (Math.random() < .6) {
+        tune = Math.max(0, Math.min(6, tune + Math.round(Math.random() * 4 - 2)));
+        const at = next + i * 1.4 + Math.random() * .08;
+        note(hz(scale[tune]), at, 3.2, .085); note(hz(scale[tune] + 12), at, 1.4, .018);
+      }
+      next += 7;
+    }
+  }
+  const wake = () => { if (!ac) setup(); if (ac.state !== "running") ac.resume(); return ac.currentTime + .01; };
+  function music() {
+    wake();
+    on = !on;
+    const n = ac.currentTime; out.gain.cancelScheduledValues(n); out.gain.setTargetAtTime(on ? 2.4 : 0, n, on ? .8 : .25);
+    clearInterval(timer);
+    if (on) { ac.resume(); next = Math.max(next, n + .1); plan(); timer = setInterval(plan, 400); }
+    bars();
+  }
+  const ding = m => { const n = wake(); note(hz(m), n, 2.4, .12, "sine", .02, fx); note(hz(m + 12), n, 1.4, .03, "sine", .02, fx); };
+  function burst(f, len, vol, q = 1, at = 0) { // เสียงกระทบ เสียงเสียดสี
+    const n = wake() + at, b = ac.createBufferSource(), l = ac.createBiquadFilter(), g = ac.createGain(); b.buffer = noise; l.type = "bandpass"; l.frequency.value = f; l.Q.value = q;
+    g.gain.setValueAtTime(0, n); g.gain.linearRampToValueAtTime(vol, n + Math.min(.03, len / 4)); g.gain.exponentialRampToValueAtTime(.0004, n + len); b.connect(l); l.connect(g); g.connect(fx); b.start(n, Math.random()); b.stop(n + len + .05);
+  }
+  function slide(a, b, len, vol, at = 0) { // เสียงฟอง เสียงหยดน้ำ
+    const n = wake() + at, o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(a, n); o.frequency.exponentialRampToValueAtTime(b, n + len);
+    g.gain.setValueAtTime(0, n); g.gain.linearRampToValueAtTime(vol, n + .008); g.gain.exponentialRampToValueAtTime(.0004, n + len); o.connect(g); g.connect(fx); o.start(n); o.stop(n + len + .05);
+  }
+  const sndShoe = back => { burst(back ? 700 : 1100, .22, .4, .7); slide(150, 70, .16, .5, .42); burst(420, .09, .5, 1, .42); };
+  const sndPop = () => { slide(320 + Math.random() * 120, 1300, .09, .4); burst(3800, .06, .22, .8, .05); slide(1500, 900, .12, .07, .1); };
+  const sndWood = v => { for (let i = 0; i < 3; i++) { burst(1500 + Math.random() * 900, .06, v, 5, i * .045); note(620 + Math.random() * 300, wake() + i * .045, .08, v * .35, "sine", .003, fx); } };
+  function hiss(f, vol) { // เสียงน้ำ คืนฟังก์ชันสำหรับหยุด
+    wake();
+    const s = ac.createBufferSource(), l = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noise; s.loop = true; l.type = "bandpass"; l.frequency.value = f; l.Q.value = .8;
+    g.gain.value = 0; g.gain.setTargetAtTime(vol, ac.currentTime, .15); s.connect(l); l.connect(g); g.connect(fx); s.start();
+    return () => { g.gain.setTargetAtTime(0, ac.currentTime, .12); s.stop(ac.currentTime + 1); };
+  }
+  const snds = document.querySelectorAll(".snd");
+  const bars = () => snds.forEach(b => { b.textContent = on ? t.off : t.on; b.setAttribute("aria-pressed", on); });
+  snds.forEach(b => b.addEventListener("click", music));
+
+  // ทำเกมในห้องเสร็จแล้ว จึงขึ้นข้อความชวนไปห้องต่อไป
+  const finish = id => {
+    const b = document.querySelector(`#${id} .next`); if (!b.hidden) return;
+    b.hidden = false; if (!calm.matches && legs[at].id === id) { $("down").classList.remove("mid"); $("down").classList.add("on"); }
+  };
+
+  // ===== ถอดรองเท้า =====
+  const shoes = [$("shoe1"), $("shoe2")];
+  const showHall = () => { const n = shoes.filter(s => s.classList.contains("off")).length; $("hallMsg").textContent = ["", t.hall1, t.hall2][n]; $("slip2").classList.toggle("on", n === 2); if (n === 2) finish("hall"); };
+  shoes.forEach((s, i) => press(s, () => { sndShoe(!s.classList.toggle("off")); showHall(); }));
+
+  // ===== หายใจตามโคม: เข้า 4 วินาที ออก 6 วินาที 5 รอบ =====
+  let step = -1, bt;
+  function showBreath() {
+    const going = step >= 0 && step < 10;
+    $("breathe").textContent = going ? t.stop : step === 10 ? t.again : t.start;
+    $("cue").textContent = going ? (step % 2 ? t.out : t.inn) : "";
+    $("breMsg").textContent = going ? t.round((step >> 1) + 1) : step === 10 ? t.done : "";
+    if (step === 10) finish("living");
+  }
+  function breath() {
+    const inn = step % 2 === 0, lamp = $("lamp");
+    if (step < 10) {
+      lamp.style.transition = `transform ${inn ? 4 : 6}s ease-in-out`; lamp.style.transform = `scale(${inn ? 1 : .62})`;
+      ding(inn ? 64 : 57);
+      bt = setTimeout(() => { step++; breath(); }, inn ? 4000 : 6000);
+    }
+    showBreath();
+  }
+  $("breathe").addEventListener("click", () => {
+    clearTimeout(bt);
+    if (step >= 0 && step < 10) { step = -1; $("lamp").style.transition = "transform 2s"; $("lamp").style.transform = "scale(.62)"; showBreath(); finish("living"); }
+    else { step = 0; breath(); }
+  });
+
+  // ===== รินชา =====
+  let cook = 0; // 0 เติมน้ำ, 2 จุดเตา, 4 ใส่ใบชา, 6 รินได้ (เลขคี่ = กำลังทำ)
+  let tea = 0, pouring = false, full = false, last, hush;
+  function cookNext() {
+    if (cook > 5 || cook % 2) return;
+    const was = cook; let stop = () => {}, wait = 2600, tick;
+    if (was === 0) { stop = hiss(1100, .3); $("fillW").classList.add("on"); }
+    if (was === 2) { burst(2600, .25, .4); $("fire").classList.add("on"); wait = 6500; stop = hiss(320, .4);
+      tick = setInterval(() => slide(180 + Math.random() * 160, 420, .07, .12), 170); setTimeout(() => { $("kettle").classList.add("boil"); $("kSteam").classList.add("on"); }, 3600); }
+    if (was === 4) { burst(5200, .5, .16, .6); burst(4300, .4, .12, .6, .35); $("leaves").classList.add("on"); $("fire").classList.remove("on"); $("kettle").classList.remove("boil"); }
+    cook++; showTea();
+    setTimeout(() => { stop(); clearInterval(tick); $("fillW").classList.remove("on"); $("leaves").classList.remove("on"); cook = was + 2; if (cook === 6) $("kSteam").classList.remove("on"); ding(67 + was); showTea(); }, wait);
+  }
+  function showTea() {
+    if (cook < 6) { $("pour").textContent = t.kits[cook]; $("pour").style.opacity = cook % 2 ? .7 : 1; $("teaMsg").textContent = t.kitm[cook]; return; }
+    $("pour").style.opacity = 1;
+    $("pour").textContent = full ? t.fresh : tea ? t.more : t.pour;
+    $("teaMsg").textContent = pouring || !tea ? t.tea0 : tea < .55 ? t.low : tea < .92 ? t.ok : t.over;
+    $("tea").setAttribute("y", 610 - 54 * tea);
+    $("steam").style.opacity = tea > .2 && !pouring ? .8 : 0;
+  }
+  function flowTea(now) {
+    if (!pouring) return;
+    if (now - last > 700) { // กาเอียงเสร็จก่อน น้ำจึงเริ่มไหล
+      if (!hush) { hush = hiss(1500, .22); $("stream").style.opacity = 1; }
+      tea = Math.min(1, tea + Math.min(50, now - (flowTea.at || now)) / 6000);
+      $("tea").setAttribute("y", 610 - 54 * tea);
+    }
+    flowTea.at = now;
+    if (tea >= 1) return stopTea();
+    requestAnimationFrame(flowTea);
+  }
+  function startTea() {
+    if (pouring || cook < 6) return;
+    if (full) { tea = 0; full = false; showTea(); return; }
+    pouring = true; last = performance.now(); flowTea.at = 0; $("kettle").classList.add("pour"); showTea(); requestAnimationFrame(flowTea);
+  }
+  function stopTea() {
+    if (!pouring) return;
+    pouring = false; if (hush) hush(); hush = null; $("stream").style.opacity = 0; $("kettle").classList.remove("pour");
+    full = tea >= .55; if (full) { ding(72); finish("kitchen"); } showTea();
+  }
+  const pb = $("pour");
+  pb.addEventListener("pointerdown", e => { try { pb.setPointerCapture(e.pointerId); } catch {} startTea(); });
+  for (const x of ["pointerup", "pointercancel", "lostpointercapture", "blur"]) pb.addEventListener(x, stopTea);
+  pb.addEventListener("click", cookNext);
+  pb.addEventListener("contextmenu", e => e.preventDefault());
+  pb.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && cook === 6) { e.preventDefault(); if (!e.repeat) startTea(); } });
+  pb.addEventListener("keyup", stopTea);
+
+  // ===== อาบน้ำ =====
+  let wash = 0, own = ""; // 0 ยังไม่เปิดน้ำ, 1 น้ำกำลังไหล, 2 แตะฟอง, 3 เสร็จแล้ว
+  const bubs = [...document.querySelectorAll(".bub")], left = () => bubs.filter(b => b.classList.contains("on")).length;
+  function showBath() {
+    $("tap").textContent = t.tap; $("tap").hidden = wash > 0; $("tap").style.display = wash > 0 ? "none" : "";
+    $("own").hidden = wash < 3; $("worry").placeholder = t.ph; $("worry").setAttribute("aria-label", t.ph); $("blow").textContent = t.blow;
+    $("batMsg").textContent = wash === 1 ? t.fill : wash === 2 ? (left() === 6 ? t.pop : t.popd(left())) : wash === 3 ? (own === "gone" ? t.gone : own ? t.pop : t.clean) : "";
+    bubs.forEach((b, i) => { if (!(own && own !== "gone" && i === 4)) { b.querySelector("text").textContent = t.worries[i]; b.setAttribute("aria-label", t.worries[i]); } });
+  }
+  $("tap").addEventListener("click", () => {
+    wash = 1; showBath(); $("bath").classList.add("wet"); $("flow").classList.add("on"); const quiet = hiss(900, .3);
+    setTimeout(() => { quiet(); $("flow").classList.remove("on"); wash = 2; bubs.forEach(b => b.classList.add("on")); showBath(); }, 4000);
+  });
+  bubs.forEach((b, i) => press(b, () => {
+    if (!b.classList.contains("on")) return;
+    b.classList.remove("on"); b.classList.add("pop"); sndPop();
+    if (wash === 3) own = "gone"; else if (!left()) { wash = 3; finish("bath"); }
+    showBath();
+  }));
+  $("own").addEventListener("submit", e => {
+    e.preventDefault(); const w = $("worry").value.trim(); if (!w) return;
+    const b = bubs[4], x = b.querySelector("text"); own = w; x.textContent = [...w].length > 14 ? [...w].slice(0, 13).join("") + "…" : w; b.setAttribute("aria-label", w);
+    $("worry").value = ""; $("worry").blur(); b.classList.remove("pop"); b.classList.add("on"); showBath();
+  });
+
+  // ===== 5-4-3-2-1 =====
+  let gs = 0;
+  function showGround() {
+    $("gText").textContent = "";
+    if (gs > 0 && gs < 6) { const b = document.createElement("b"); b.textContent = 6 - gs; $("gText").append(b); }
+    $("gText").append(t.g[gs]); $("gNext").textContent = t.gb[gs === 0 ? 0 : gs === 6 ? 2 : 1];
+  }
+  $("gNext").addEventListener("click", () => { gs = gs === 6 ? 1 : gs + 1; ding(60 + gs * 2); showGround(); });
+
+  // ===== เซียมซี =====
+  let shake = 0, fallen = false;
+  function showShake() {
+    const r = today();
+    $("draw").textContent = r ? t.read : fallen ? t.take : t.shake;
+    $("ask").textContent = r ? t.asked : fallen ? t.fell : shake > .3 ? t.keep : t.ask;
+    $("pick").style.transform = `translateY(${-62 * Math.min(1, shake)}px)`; $("pick").style.opacity = r || fallen ? 0 : 1;
+    $("stick").setAttribute("aria-label", t.take);
+  }
+  function show() {
+    const r = today(), c = r ? card(r.n) : [t.waitH, t.waitP, ""];
+    showShake();
+    $("more").textContent = r ? more[r.n][lang === "en" ? 1 : 0] : ""; $("think").textContent = r ? more[r.n][lang === "en" ? 3 : 2] : ""; $("toGarden").hidden = !r;
+    $("art").innerHTML = art(r ? cards[r.n][0] : "door");
+    $("num").textContent = r ? t.num(lang === "th" ? thai(r.n + 1) : r.n + 1, nice(r.d)) : "";
+    $("title").textContent = c[0]; $("text").textContent = c[1];
+    $("act").hidden = !r; $("act").innerHTML = `<b>${t.act}</b>${c[2]}`;
+    $("copy").textContent = r ? t.copy : t.back; $("msg").textContent = "";
+    $("bye").textContent = log.length ? t.bye1 : t.bye0;
+    $("wall").innerHTML = log.slice(-7).map(r => `<li>${art(cards[r.n][0])}<b>${card(r.n)[0]}</b>${nice(r.d)}</li>`).join("");
+  }
+  function rattle(add) {
+    if (busy || fallen || today()) return;
+    shake += add; showShake();
+    if (shake < 1) return;
+    fallen = true; busy = true; $("down").classList.remove("on"); $("tube").style.transform = ""; showShake(); $("stick").classList.add("fall");
+    setTimeout(() => sndWood(.7), 850); setTimeout(() => sndWood(.35), 1100); setTimeout(() => busy = false, 1250);
+  }
+  function take() {
+    if (!fallen || busy || today()) return;
+    busy = true; $("stick").classList.remove("fall"); $("stick").classList.add("held"); burst(1300, .15, .3); ding(77);
+    const recent = log.slice(-14).map(r => r.n), pool = cards.map((_, i) => i).filter(i => !recent.includes(i));
+    log.push({d: day(), n: pool[Math.floor(Math.random() * pool.length)]}); log = log.slice(-30);
+    save("baan-siamsi", JSON.stringify(log)); shown = day();
+    setTimeout(() => { show(); showPlant(); $("card").classList.add("in"); go("slip"); busy = false; }, 1700);
+  }
+  $("draw").addEventListener("click", () => {
+    if (today()) return go("slip");
+    if (fallen) return take();
+    if (busy) return;
+    const u = $("tube"); u.classList.remove("shake"); u.getBoundingClientRect(); u.classList.add("shake"); sndWood(.3); setTimeout(() => sndWood(.25), 300); rattle(.17);
+  });
+  press($("stick"), take);
+  // ลากกระบอกช้า ๆ ซ้ายขวา
+  let grab = null, dir = 0, lean = 0;
+  $("tube").addEventListener("pointerdown", e => { if (fallen || today()) return; grab = e.clientX; wake(); $("tube").classList.remove("shake"); try { $("tube").setPointerCapture(e.pointerId); } catch {} });
+  $("tube").addEventListener("pointermove", e => {
+    if (grab === null || fallen) return;
+    const dx = e.clientX - grab; grab = e.clientX; lean = Math.max(-13, Math.min(13, lean + dx * .3));
+    $("tube").style.transform = `rotate(${lean}deg)`;
+    if (dx && Math.sign(dx) !== dir) { dir = Math.sign(dx); sndWood(.3); }
+    rattle(Math.min(12, Math.abs(dx)) / 900);
+  });
+  for (const x of ["pointerup", "pointercancel", "lostpointercapture"]) $("tube").addEventListener(x, () => { grab = null; lean = 0; $("tube").style.transform = ""; });
+  $("toGarden").addEventListener("click", () => go("garden"));
+
+  // ===== ต้นไม้: เซียมซี 1 ใบ = รดน้ำ 1 ครั้ง ครบ 3 ครั้งออกดอก =====
+  let plant = {n: 0, d: ""}, wet3 = false;
+  try { const v = JSON.parse(localStorage.getItem("baan-plant")); if (v && v.n >= 0) plant = v; } catch {}
+  const petals = ["#fff0cf", "#f6b79c", "#ffd56e", "#f3a3a8"];
+  function showPlant() {
+    const n = plant.n, stage = n ? (n - 1) % 3 + 1 : 0, done = plant.d === day(), can = !!today() && !done;
+    $("plant").dataset.k = n ? Math.floor((n - 1) / 3) % 4 : 0;
+    $("stem").style.strokeDashoffset = [1, .76, .36, 0][stage]; $("stem").style.opacity = stage ? 1 : 0;
+    document.querySelectorAll(".lf").forEach(e => e.classList.toggle("on", +e.dataset.s <= stage));
+    $("garMsg").textContent = done ? t.grow[stage] : !can ? t.gNo : t.gCan(n);
+    if (done) finish("garden");
+    $("pour2").hidden = done; $("pour2").textContent = can ? t.water : t.gGo; $("can").setAttribute("aria-label", t.water);
+    const old = n ? Math.floor((n - 1) / 3) : 0;
+    $("shelf").innerHTML = [-144, 148, -88, 92, -262, 262].slice(0, old).map((x, i) => { const c = petals[(old - 1 - i) % 4];
+      return `<g transform="translate(${x} 560)"><path fill="#c98a5a" d="M-15-24h30l-4 24h-22Z"/><path stroke="#7aa858" stroke-width="4" d="M0-24v-26"/>${[0,60,120,180,240,300].map(a => `<ellipse cy="-9" rx="6" ry="10" fill="${c}" transform="translate(0 -56) rotate(${a})"/>`).join("")}<circle cy="-56" r="5" fill="#d98a2f"/></g>`; }).join("");
+  }
+  function water() {
+    if (wet3) return;
+    if (!today()) return go("siamsi");
+    if (plant.d === day()) return;
+    wet3 = true; $("can").classList.add("tip"); $("pour2").hidden = true;
+    setTimeout(() => { $("rain").classList.add("on"); const quiet = hiss(2600, .18), drip = setInterval(() => slide(1100 + Math.random() * 500, 600, .07, .1), 130);
+      setTimeout(() => { quiet(); clearInterval(drip); $("rain").classList.remove("on"); $("can").classList.remove("tip");
+        plant = {n: plant.n + 1, d: day()}; save("baan-plant", JSON.stringify(plant)); wet3 = false; showPlant();
+        [65, 69, 72, 77].forEach((m, i) => setTimeout(() => ding(m), i * 260)); }, 2600); }, 900);
+  }
+  $("pour2").addEventListener("click", water); press($("can"), water);
+  $("copy").addEventListener("click", async () => {
+    const r = today(); if (!r) return go("siamsi");
+    const c = card(r.n);
+    try { await navigator.clipboard.writeText(`${t.h1}: ${c[0]}\n${c[1]}\n\n${$("more").textContent}\n\n${$("think").textContent}\n\n${t.act}: ${c[2]}`); $("msg").textContent = t.copied; }
+    catch { $("msg").textContent = t.fail; }
+  });
+
+  // ===== อารมณ์และภาษา =====
+  function showMoods() {
+    const m = Object.entries(t.moods);
+    $("moods").innerHTML = m.map(([k], i) => `<button data-m="${i}" aria-pressed="${i === mood}">${k}</button>`).join("");
+    $("reply").textContent = mood < 0 ? "" : m[mood][1];
+  }
+  $("moods").addEventListener("click", e => {
+    if (!e.target.dataset.m) return;
+    mood = +e.target.dataset.m; for (const b of $("moods").children) b.setAttribute("aria-pressed", +b.dataset.m === mood);
+    $("reply").textContent = Object.values(t.moods)[mood];
+  });
+  function speak() {
+    t = T[lang]; document.documentElement.lang = lang;
+    document.querySelectorAll("[data-t]").forEach(e => e.textContent = t[e.dataset.t]);
+    $("down").setAttribute("aria-label", t.down); $("lang").textContent = t.other; $("lang").lang = lang === "th" ? "en" : "th"; $("moods").setAttribute("aria-label", t.kitP); shoes.forEach(s => s.setAttribute("aria-label", t.shoe));
+    bars(); showHall(); showBreath(); showTea(); showBath(); showGround(); showMoods(); show(); showPlant();
+  }
+  $("lang").addEventListener("click", () => { lang = lang === "th" ? "en" : "th"; save("baan-lang", lang); speak(); });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { stopTea(); if (ac) ac.suspend(); return; }
+    if (on) { wake(); next = Math.max(next, ac.currentTime + .1); }
+    if (shown !== day()) { shown = day(); shake = 0; fallen = false; $("stick").classList.remove("fall", "held"); show(); showPlant(); }
+  });
+
+  // ===== เดินผ่านประตูทีละห้องตามการเลื่อน =====
+  // ห้องถัดไปซ้อนอยู่ข้างบน แต่เห็นได้เฉพาะในช่องประตู พอเดินเข้าใกล้ ช่องประตูก็กว้างจนเต็มจอ
+  const legs = ["home","hall","living","kitchen","bath","siamsi","slip","garden","night"].map(id => {
+    const el = $(id), leg = document.createElement("div"); leg.className = "leg"; el.before(leg); leg.append(el);
+    return {id, el, leg, inner: el.querySelector(".inner"), say: el.querySelectorAll(".say,.play"), top: 0, into: 0, extra: 0, hold: 0, out: 0, seen: null};
+  });
+  const WALK = .8;  // ระยะเลื่อนต่อหนึ่งประตู (เท่าของความสูงจอ)
+  const SPEED = .3; // ความหน่วงประตู: เดินได้เร็วสุดกี่จอต่อวินาที ยิ่งน้อยยิ่งช้า
+  const endLeg = legs.length - 1, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  document.querySelectorAll(".next").forEach(b => b.addEventListener("click", () => { const i = legs.findIndex(l => l.el.contains(b)); go(legs[i + 1].id); }));
+  let vy = 0, vel = 0, clock = 0, walking = false; // vy = ตำแหน่งที่เดินถึงจริง ค่อย ๆ ตามนิ้วไป
+  let H = innerHeight, W = innerWidth, wait = false, stopTween = null, creaked = -1, rest, hole = null, doorFor = "", at = 0;
+  const here = () => { const y = vy; let c = 0; legs.forEach((l, i) => { if (y >= l.top + l.into * .6) c = i; }); return c; };
+
+  function layout(keep) {
+    document.documentElement.classList.toggle("walk", !calm.matches);
+    if (calm.matches) { legs.forEach(l => { l.leg.style.cssText = ""; l.el.style.cssText = ""; if (l.inner) l.inner.style.cssText = ""; }); $("door").style.visibility = "hidden"; $("down").classList.remove("on"); return; }
+    const c = keep ? here() : 0, off = vy - legs[c].top, ahead = scrollY - vy;
+    if (!keep || Math.abs(innerHeight - H) > 120 || innerWidth !== W) { H = innerHeight; W = innerWidth; }
+    let y = 0;
+    legs.forEach((l, i) => {
+      l.into = i ? H * WALK : 0; l.out = i < endLeg ? H * WALK : 0; l.hold = i && i < endLeg ? H * .3 : 0;
+      l.extra = l.inner ? Math.max(0, l.inner.offsetHeight - innerHeight) : 0; l.top = y;
+      const h = l.into + l.extra + l.hold + l.out + H;
+      l.leg.style.cssText = `height:${h}px;z-index:${i + 1};margin-top:${i ? -(H * (WALK + 1)) : 0}px`;
+      y += h - H * (WALK + 1);
+    });
+    if (keep) { vy = legs[c].top + off; if (Math.abs(vy + ahead - scrollY) > 1) scrollTo(0, vy + ahead); }
+    // วัดตำแหน่งประตูหน้าบ้านไว้ครั้งเดียว ไม่ต้องวัดทุกเฟรม
+    const f = $("front"), old = f.style.transform; f.style.transform = "none";
+    const b = $("hole").getBoundingClientRect(), v = f.getBoundingClientRect(), st = legs[0].el.getBoundingClientRect().top; f.style.transform = old;
+    hole = {l: b.left, r: b.right, t: b.top - st, b: b.bottom - st, cx: v.left + v.width / 2, cy: v.top - st + v.height * .865};
+    doorFor = ""; move();
+  }
+
+  const put = (el, k, v) => { const c = el._c || (el._c = {}); if (c[k] !== v) { c[k] = v; el.style[k] = v; } };
+  function move() {
+    wait = false;
+    if (calm.matches) { $("sound").hidden = scrollY < innerHeight * .5; return; }
+    const y = vy, vh = innerHeight, door = $("door"); let doorOn = false, going = false; at = 0;
+    legs.forEach((l, i) => {
+      const off = y - l.top, p = l.out ? clamp((off - l.into - l.extra - l.hold) / l.out) : 0; l.p = p;
+      const show = (i === 0 || off > 0) && p < 1, soon = !show && off <= 0 && off > -H; // soon = วาดห้องถัดไปเตรียมไว้ก่อน
+      put(l.el, "visibility", show || soon ? "visible" : "hidden"); put(l.el, "opacity", show ? "1" : ".001"); put(l.el, "pointerEvents", show ? "" : "none");
+      if (!show) { l.el.classList.remove("rest"); return; }
+      const pin = i ? clamp(off / l.into) : 1, shift = clamp(off - l.into, 0, l.extra);
+      if (pin > .5) at = i;
+      let box = "none", inner = "";
+      if (pin < 1) {
+        going = doorOn = true; let R, k, a; const ease = pin ** 2.2;
+        if (i === 1) { // ประตูหน้าบ้าน ขยายไปพร้อมตัวบ้าน
+          const K = Math.max(W / (hole.r - hole.l), hole.cy / (hole.cy - hole.t), (vh - hole.cy) / Math.max(8, hole.b - hole.cy)) * 1.12;
+          k = 1 + (K - 1) * pin ** 2.8; put($("front"), "transform", `scale(${k})`);
+          R = {l: hole.cx - (hole.cx - hole.l) * k, r: hole.cx + (hole.r - hole.cx) * k, t: hole.cy - (hole.cy - hole.t) * k, b: hole.cy + (hole.b - hole.cy) * k};
+          a = clamp((pin - .16) / .36); put(door, "opacity", String(clamp((pin - .04) / .1)));
+        } else { // ประตูระหว่างห้อง เริ่มจากบานใหญ่ใกล้ตัว
+          const w0 = Math.min(W * .62, H * .42), cy = H * .64, K = Math.max(W / w0, .64 / .3, .36 / .3) * 1.12; k = 1 + (K - 1) * ease;
+          R = {l: W / 2 - w0 * k / 2, r: W / 2 + w0 * k / 2, t: cy - H * .3 * k, b: cy + H * .3 * k};
+          a = clamp((pin - .1) / .38); put(door, "opacity", String(clamp(pin / .08)));
+        }
+        const w = R.r - R.l, h = R.b - R.t, id = i + "|" + W + "|" + H;
+        if (doorFor !== id) { // ขนาดบานประตูตั้งครั้งเดียวต่อห้อง วาดใหญ่ไว้ 2 เท่าให้คมตอนขยาย
+          doorFor = id; const bw = i === 1 ? 30 : 26, bh = 1000, iw = bh * w / h; door._bw = bw; door._h = bh;
+          door.style.cssText += `;width:${iw + bw * 2}px;height:${bh + bw * 2}px;border-width:${bw}px`;
+        }
+        const q = h / door._h; put(door, "transform", `translate(${R.l - door._bw * q}px,${R.t - door._bw * q}px) scale(${q})`);
+        const turn = (1 - (1 - a) ** 2) * 86; put($("dl"), "transform", `perspective(1500px) rotateY(${turn}deg)`); put($("dr"), "transform", `perspective(1500px) rotateY(${-turn}deg)`);
+        if (a > 0 && a < .4) { if (creaked !== i && on) { burst(260, .5, .3, 6); slide(170, 240, .45, .05); } creaked = i; } else if (a === 0) creaked = -1;
+        // ช่องประตู: ย่อกรอบห้องให้เท่าช่อง แล้วขยายเนื้อในกลับ
+        const e = clamp((pin - .86) / .14), L = Math.max(0, R.l) * (1 - e), T = Math.max(0, R.t) * (1 - e), RR = W - Math.max(0, W - R.r) * (1 - e), B = vh - Math.max(0, vh - R.b) * (1 - e);
+        const sx = a > 0 ? Math.max(.001, (RR - L) / W) : .001, sy = Math.max(.001, (B - T) / vh);
+        const z = Math.max(.76 + .24 * ease, Math.min(1, (RR - L) / W * 1.04), Math.min(1, 1.03 - T / vh));
+        box = `translate(${L}px,${T}px) scale(${sx},${sy})`;
+        inner = `translate(${(W / 2 * (1 - z) - L) / sx}px,${(vh * (1 - z) - T) / sy}px) scale(${z / sx},${z / sy})`;
+        if (l.inner) put(l.inner, "transformOrigin", "0 0");
+      } else if (l.inner) { // ห้องที่กำลังอยู่ หรือกำลังเดินออก
+        const g = 1 + p ** 2.2 * .3; put(l.inner, "transformOrigin", `50% ${H * .64 + shift}px`); inner = `translateY(${-shift}px) scale(${g})`;
+      } else if (p === 0) put($("front"), "transform", "scale(1)");
+      put(l.el, "transform", box); if (l.inner) put(l.inner, "transform", inner);
+      l.el.classList.toggle("rest", pin === 1 && p === 0);
+      const fade = Math.min(1 - clamp(p / .16), i ? clamp((pin - .7) / .26) : 1);
+      l.say.forEach(x => { put(x, "opacity", String(fade)); put(x, "visibility", fade < .05 ? "hidden" : ""); });
+    });
+    const foot = $("care").getBoundingClientRect().top, near = legs[endLeg].p === 0 && at === endLeg && !doorOn;
+    put($("care"), "opacity", near ? "1" : "0"); if (near && foot < vh) put(legs[endLeg].el, "transform", `translateY(${foot - vh}px)`);
+    put(door, "visibility", doorOn ? "visible" : "hidden");
+    const h = legs[0].p < .15; if ($("sound").hidden !== h) $("sound").hidden = h;
+    arrow(going);
+  }
+
+  // เดินตามนิ้วด้วยความเร็วจำกัด ปัดแรงแค่ไหนก็ไปได้ทีละห้อง และประตูเปิดช้าเท่ากัน
+  const rest0 = l => l.top + l.into, rest1 = l => l.top + l.into + l.extra + l.hold;
+  function follow(now) {
+    const dt = Math.min(.05, (now - clock) / 1000 || .016); clock = now;
+    let to = scrollY, c = 0; legs.forEach((l, i) => { if (vy >= rest0(l) - 1) c = i; });
+    const hi = c < endLeg ? rest0(legs[c + 1]) + H * .06 : Infinity, lo = vy > rest1(legs[c]) + 1 || c === 0 ? rest0(legs[c]) : rest1(legs[c - 1]) - H * .06;
+    if (to > hi + 2) scrollTo(0, to = hi); else if (to < lo - 2) scrollTo(0, to = lo);
+    const l = legs[c], room = y => y >= rest0(l) - 1 && (c === endLeg || y <= rest1(l) + 1);
+    if (room(vy) && room(to)) { vy = to; vel = 0; }
+    else {
+      const want = clamp((to - vy) * 2.5, -H * SPEED, H * SPEED); vel += (want - vel) * Math.min(1, dt * 5); vy += vel * dt;
+      if (Math.abs(to - vy) < 1) { vy = to; vel = 0; }
+    }
+    move();
+    if (vy !== scrollY) requestAnimationFrame(follow); else walking = false;
+  }
+  function stroll() { if (!walking && !calm.matches) { walking = true; clock = performance.now(); requestAnimationFrame(follow); } else if (calm.matches) move(); }
+
+  // ลูกศรชวนเลื่อนลง โผล่มาเมื่อหยุดอยู่ในห้องสักครู่
+  function arrow(going) {
+    const d = $("down"); clearTimeout(rest);
+    if (going || at === endLeg) { d.classList.remove("on"); if (at === endLeg && !going) return; }
+    rest = setTimeout(() => {
+      if (legs[at].id === "siamsi" && fallen && !today()) return; // ไม่บังไม้ที่หล่นอยู่
+      if (legs[at].p > 0 || at === endLeg) return;
+      d.classList.toggle("mid", at === 0); d.classList.add("on");
+    }, at === 0 ? 900 : 2500);
+  }
+  $("down").addEventListener("click", () => {
+    if (walking) return; const l = legs[at], left = l.top + l.into + l.extra - scrollY;
+    $("down").classList.remove("on");
+    if (left > 40) glide(scrollY + Math.min(left, innerHeight * .75), 600); else if (at < endLeg) go(legs[at + 1].id);
+  });
+  $("homeBtn").addEventListener("click", () => go("home"));
+
+  function glide(to, len) {
+    if (stopTween) stopTween();
+    let live = true; const from = scrollY, t0 = performance.now();
+    stopTween = () => { live = false; stopTween = null; };
+    requestAnimationFrame(function step(n) {
+      if (!live) return; const u = clamp((n - t0) / len), e = u < .5 ? 2 * u * u : 1 - (2 - 2 * u) ** 2 / 2;
+      scrollTo(0, from + (to - from) * e); if (u < 1) requestAnimationFrame(step); else stopTween = null;
+    });
+  }
+
+  // ไปห้องที่ต้องการ: ห้องติดกันเดินผ่านประตู ห้องไกลใช้หรี่ไฟ
+  function go(id, now) {
+    if (calm.matches) return $(id).scrollIntoView();
+    layout(true);
+    const i = legs.findIndex(l => l.id === id); if (i < 0) return;
+    const to = legs[i].top + legs[i].into + (i ? H * .06 : 0);
+    if (stopTween) stopTween();
+    if (now) { vy = to; vel = 0; scrollTo(0, to); return move(); }
+    if (Math.abs(i - here()) > 1) { $("veil").style.opacity = 1; setTimeout(() => { vy = to; vel = 0; scrollTo(0, to); move(); $("veil").style.opacity = 0; }, 480); return; }
+    scrollTo(0, to); stroll();
+  }
+  for (const x of ["wheel", "touchstart", "keydown"]) addEventListener(x, () => { if (stopTween) stopTween(); }, {passive: true});
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); go(a.hash.slice(1)); }));
+  addEventListener("hashchange", () => go(location.hash.slice(1), true));
+  addEventListener("scroll", stroll, {passive: true});
+  addEventListener("resize", () => layout(true)); calm.addEventListener("change", () => layout());
+  vy = scrollY; speak(); layout(); if (location.hash) go(location.hash.slice(1), true);
+  const grown = new ResizeObserver(() => { if (legs.some(l => l.inner && !calm.matches && Math.abs(Math.max(0, l.inner.offsetHeight - innerHeight) - l.extra) > 1)) layout(true); });
+  legs.forEach(l => l.inner && grown.observe(l.inner));
+}
+</script>
+</body>
+</html>
